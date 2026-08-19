@@ -6,8 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 /**
- * Storybook 10 — "Ventura Mono" Design System
- * Хост: apps/docs
+ * Storybook 10 — Хост: apps/docs
  * Истории: packages/ui/src/** (физически в соседнем пакете)
  */
 const config: StorybookConfig = {

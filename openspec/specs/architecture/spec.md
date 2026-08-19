@@ -20,7 +20,7 @@ pixel-and-code/
 │   ├── eslint-config/ — общие ESLint-конфигурации
 │   └── typescript-config/ — общие TypeScript-конфигурации
 ├── src/              — наследие CRA, референс для миграции
-├── public/           — статические ресурсы и переводы
+├── public/           — статические ресурсы
 └── openspec/         — спецификации проекта
 ```
 
