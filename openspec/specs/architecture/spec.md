@@ -13,7 +13,7 @@
 ```
 pixel-and-code/
 ├── apps/
-│   ├── web/          — SPA на Next.js (одна страница с якорями, подстраницы проектов в будущем)
+│   ├── web/          — SSG на Next.js (одна страница с якорями, подстраницы проектов отдельно)
 │   └── docs/         — Storybook (документирование компонентов @repo/ui)
 ├── packages/
 │   ├── ui/           — переиспользуемые UI-компоненты (Atomic Design)
@@ -30,6 +30,7 @@ pixel-and-code/
 - **THEN** пакеты собираются в порядке зависимости: typescript-config → ui → apps/web, apps/docs
 
 ### Requirement: Feature-Sliced Design в apps/web
+
 Приложение в apps/web SHALL следовать методологии Feature-Sliced Design (FSD) со следующими слоями (сверху вниз):
 
 - **app** — инициализация, провайдеры, роутинг Next.js App Router (минимальный)
@@ -40,10 +41,12 @@ pixel-and-code/
 - **shared** — переиспользуемые утилиты, типы, API, конфигурация
 
 #### Scenario: Импорт между слоями
+
 - **WHEN** модуль на слое импортирует модуль с нижележащего слоя
 - **THEN** импорт разрешается — соблюдается правило «слой может импортировать только нижележащие слои»
 
 #### Scenario: Вложенный импорт запрещён
+
 - **WHEN** модуль на слое shared пытается импортировать модуль из entities
 - **THEN** линтер сообщает об ошибке — импорт с верхнего слоя запрещён
 
@@ -61,8 +64,10 @@ pixel-and-code/
 - **THEN** используется атомарный компонент из пакета @repo/ui (путь задаётся через `exports` в `packages/ui/package.json`)
 
 ### Requirement: Tailwind CSS для стилей
+
 Стили SHALL храниться рядом с компонентами (colocation) с использованием утилитарных классов Tailwind CSS v4 и токенов Lumina Static из `@repo/config-tailwind`.
 
 #### Scenario: Стили компонента
+
 - **WHEN** компонент находится в `packages/ui/src/`
 - **THEN** его стили задаются утилитарными классами Tailwind внутри JSX (colocation)
