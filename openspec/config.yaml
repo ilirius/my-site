@@ -22,9 +22,9 @@ context: |
   - Мониторинг: Web Vitals через useReportWebVitals → консоль браузера (статический экспорт без сервера)
 
   ## Архитектура
-  - Монорепо: apps/web, apps/docs, packages/ui, packages/eslint-config, packages/typescript-config
-  - apps/web: Feature-Sliced Design (app → pages → widgets → features → entities → shared)
-  - packages/ui (@repo/ui): Atomic Design (atoms → molecules → organisms)
+  - Монорепо: apps/web, apps/docs, packages/ui, packages/config-tailwind, packages/eslint-config, packages/typescript-config
+  - apps/web: Feature-Sliced Design (_app → _pages → widgets → features → entities → shared; widgets — целевой слой, создаётся по мере наполнения)
+  - packages/ui (@repo/ui): Atomic Design (atoms → molecules → organisms; целевая структура, на текущий момент только точка входа src/index.ts)
   - Граница: widgets в apps/web используют organisms из @repo/ui
   - Колокация стилей (Tailwind-классы рядом с компонентами)
   - src/ — наследие CRA, референс для миграции
