@@ -12,14 +12,14 @@ context: |
   - Документация компонентов: Storybook в apps/docs (с @storybook/nextjs)
   - Язык: TypeScript 5 (strict: true)
   - UI: React 19
-  - Стили: Tailwind CSS v4 + токены Ventura Mono (packages/config-tailwind)
-  - Интернационализация: i18next, react-i18next, i18next-http-backend, i18next-browser-languagedetector
+  - Стили: Tailwind CSS v4 + токены Lumina Static (packages/config-tailwind)
+  - Локализация: только русский язык (поддержка RU/EN удалена)
   - Линтинг: ESLint 9, Prettier, cspell
   - Пакетный менеджер: pnpm 11
   - Node.js: >= 18
   - Целевые браузеры: >0.2%, not dead, not op_mini all (production), last 1 chrome/firefox/safari (dev)
   - Корневые скрипты: website:dev, website:build, docs:dev, docs:build (через turbo --filter)
-  - Мониторинг: Web Vitals через useReportWebVitals → sendBeacon → /api/vitals
+  - Мониторинг: Web Vitals через useReportWebVitals → консоль браузера (статический экспорт без сервера)
 
   ## Архитектура
   - Монорепо: apps/web, apps/docs, packages/ui, packages/eslint-config, packages/typescript-config
@@ -28,7 +28,14 @@ context: |
   - Граница: widgets в apps/web используют organisms из @repo/ui
   - Колокация стилей (Tailwind-классы рядом с компонентами)
   - src/ — наследие CRA, референс для миграции
-  - public/locales/{ru,en}/translation.json — файлы переводов (цель i18next)
+
+  ## Сборка и деплой
+  - Статический экспорт: output: "export", trailingSlash: true
+  - Хостинг: GitHub Pages (результат сборки в apps/web/out/)
+
+  ## Дизайн-референс
+  - Макет: «Инженерное портфолио v2 — Мобильная адаптация» (Google Stitch)
+  - Дизайн-система: «Lumina Static» (цвета, шрифты, скругления — строго из неё)
 
   ## Роутинг
   - Next.js App Router. Единственный маршрут: / (app/page.tsx)
@@ -36,15 +43,11 @@ context: |
   - Якорная навигация с плавным скроллом (scroll-behavior: smooth, History API)
   - 404: кастомная страница not-found
 
-  ## Интернационализация
-  - Языки: русский (ru), английский (en)
-  - Автоопределение: localStorage (i18nextLng) → sessionStorage → fallback ru
-  - UI-переключатель: чипы RU/EN в шторке настроек (Android 17 / Material You)
-  - В Storybook: локальный I18nContext (заглушка, не зависящая от i18next)
-  - Поддержка <Trans> для HTML-разметки в переводах
+  ## Язык
+  - Сайт разрабатывается исключительно на русском языке (локализация RU/EN удалена)
 
   ## Темы
-  - Три режима: Dark (по умолчанию), Light, System — соответствует манифесту Stitch "Kinetic Portfolio System"
+  - Три режима: Dark (по умолчанию), Light, System — соответствует манифесту Stitch "Lumina Static"
   - Переключение через CSS-класс .dark на html
   - CSS-селекторы: .dark + color-scheme: dark/light
   - Резолв System через prefers-color-scheme
@@ -58,13 +61,11 @@ context: |
   5. Projects
   6. Tech Stack
   7. Contact
-  + Перенос i18n: public/locales/ → apps/web/public/locales/
-  + Перенос стилей на Tailwind CSS v4 (токены Ventura Mono)
+  + Перенос стилей на Tailwind CSS v4 (токены Lumina Static)
   + Исключить CRA-артефакты (setupTests.ts, reportWebVitals, public/index.html)
   - После завершения: src/ удаляется
 
   ## Конвенции
-  - Язык взаимодействия с AI: русский (английский только для терминов без аналогов: SSG, PR, workspace и т.п.)
   - Коммиты: conventional commits
   - Проверка перед PR: pnpm check-types, pnpm lint, pnpm website:build
 
