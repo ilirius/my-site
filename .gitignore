@@ -37,3 +37,5 @@ yarn-error.log*
 .DS_Store
 *.pem
 .pi/stitch-api-key
+.stitch/
+BUILD_PLAN.md

@@ -8,36 +8,36 @@ This file defines the strict production-ready code standards for the pnpm + Turb
 2. **apps/web (Feature-Sliced Design - FSD):** Code must strictly reside in layers (shared, entities, features, widgets, pages). Upper layers cannot be imported into lower layers. All state (Zustand/Redux) and data structures must strictly implement types from the local `OpenSpec`.
 3. **apps/docs (Storybook & TDD):** Every component must have a `*.stories.tsx` file. Storybook `args` and mock data must be mirrored from `OpenSpec` examples. 100% test coverage via interaction testing (`@storybook/test` + Vitest/Playwright runner) is mandatory.
 
-## Section 2: Gate 1 Template Spec (Архитектурный Манифест)
+## Section 2: Gate 1 Template Spec (Architectural Manifest)
 
-Architects must generate `BUILD_PLAN.md` strictly using this Markdown template in Russian:
+Architects must generate `BUILD_PLAN.md` strictly using this Markdown template in English for maximum token efficiency:
 
-### [AI ARCHITECT MANIFEST] ➔ Задача: [Краткое название фичи]
+### [AI ARCHITECT MANIFEST] ➔ Task: [Feature Name]
 
-#### 1. 🛡️ Валидация Контракта (По данным OpenSpec)
+#### 1. 🛡️ Contract Validation (Based on OpenSpec)
 
-- [ ] **Статус:** [ЗЕЛЕНЫЙ (Соответствует) / ЖЕЛТЫЙ (Обновлен субагентом spec-designer) / КРИТИЧЕСКИЙ (Нарушен)]
-- **Связанные схемы:** `[UserProfileState, authEvents]`
-- **Влияние на логику:** [Описание изменений в 1 строку на русском]
+- [ ] **Status:** [GREEN / YELLOW / CRITICAL]
+- **Related Schemas:** `[e.g., UserProfileState, authEvents]`
+- **Impact Description:** [Short 1-line description of state/contract changes]
 
-#### 2. 🧱 Топология Монорепозитория (Файловая структура pnpm)
+#### 2. 🧱 Monorepo Topology (pnpm Workspace Layout Changes)
 
-| Пакет / Приложение | Слой (FSD / Atomic) | Файлы для создания/изменения       | Роль Субагента      |
-| :----------------- | :------------------ | :--------------------------------- | :------------------ |
-| `packages/ui`      | **Atoms**           | `+ src/components/Button/...`      | `ui-coder (Flash)`  |
-| `apps/web`         | **Features**        | `+ src/features/auth-by-email/...` | `fsd-coder (Flash)` |
-| `apps/docs`        | **Storybook**       | `+ stories/Button.stories.tsx`     | `qa-coder (Flash)`  |
+| Package / App | Layer (FSD / Atomic) | Files to Create / Modify           | Subagent Role       |
+| :------------ | :------------------- | :--------------------------------- | :------------------ |
+| `packages/ui` | **Atoms**            | `+ src/components/Badge/...`       | `ui-coder (Flash)`  |
+| `apps/web`    | **Features**         | `+ src/features/auth-by-email/...` | `fsd-coder (Flash)` |
+| `apps/docs`   | **Storybook**        | `+ stories/Button.stories.tsx`     | `qa-coder (Flash)`  |
 
-#### 3. 🧪 План Тестирования и Верификации (TDD & QA)
+#### 3. 🧪 Testing & Verification Strategy (TDD & QA)
 
-- **Тесты:** [Что проверяем: клики, hover, фокус, валидация пропсов на русском]
-- **Storybook:** [Описываемые состояния: Loading, Error, Success]
-- **CLI Команды:** `pnpm --filter @repo/ui test` и `pnpm run lint`
+- **Assertions:** [What to verify: e.g., hover effects, focus frames, edge cases]
+- **Storybook States:** [States to generate: e.g., Loading, Error, Success]
+- **CLI Verification Commands:** `pnpm --filter @repo/ui test` and `pnpm run lint`
 
 ---
 
-🛑 [ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ ЧЕЛОВЕКА]
-Выберите один из вариантов:
+🛑 [ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ ЧЕЛОВЕКА / AWAITING HUMAN APPROVAL]
+Выберите один из вариантов дальнейших действий:
 
-1. **Вариант ДА:** Напишите "Да" или "Продолжай" — ИИ автоматически создаст ветку и запустит pnpm-сборку.
+1. **Вариант ДА:** Напишите "Да" или "Продолжай" — ИИ автоматически создаст ветку и запустит pnpm-сборку через исполнителей.
 2. **Вариант НЕТ:** Напишите "Нет" и укажите критику (например: "Нет, перенеси этот компонент из Молекул в Атомы").
