@@ -15,6 +15,15 @@
 
 @import "tailwindcss";
 
+/*
+ * Стратегия `dark:`-утилит: класс, а не media query.
+ * Утилиты `dark:*` срабатывают при наличии класса `.dark`
+ * (на `<html>` или любом предке) — синхронно с CSS-переменными
+ * `:root` / `.dark` ниже. Класс `.dark` вешает декоратор Storybook
+ * (apps/docs/.storybook/preview.tsx).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* ============ Типографика (Geist) ============ */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system,

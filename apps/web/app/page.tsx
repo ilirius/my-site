@@ -1,6 +1,6 @@
 export default function Home() {
   return (
-    <main>
+    <main className="text-3xl">
       <section id="home">
         <h1>Pixel &amp; Code</h1>
         <p>Персональное портфолио Ивана Гаврилова — Front-End Developer</p>

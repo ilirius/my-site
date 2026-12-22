@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/react";
 import { useEffect } from "react";
-import "@repo/config-tailwind/tailwind.css";
+import "../src/styles/globals.css";
 
 /**
  * Storybook Preview — базовый (дизайн-токены не выбраны).
@@ -37,15 +37,21 @@ const ThemeDecorator = (
     (themeFromToolbar === "system" &&
       window.matchMedia("(prefers-color-scheme: dark)").matches);
 
+  /**
+   * Фон/текст канваса — на дизайн-токенах Lumina Static
+   * (semantic tokens `--color-background` / `--color-on-background`),
+   * чтобы фон Storybook всегда совпадал с фоном компонентов.
+   */
   return (
     <div
       className={isDark ? "dark" : ""}
       style={{
         minHeight: "100vh",
-        background: isDark ? "#131313" : "#f5f5f7",
-        color: isDark ? "#f5f5f7" : "#131313",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        transition: "background-color 400ms cubic-bezier(0.4, 0, 0.2, 1)",
+        background: "var(--color-background)",
+        color: "var(--color-on-background)",
+        fontFamily: "var(--font-sans)",
+        transition:
+          "background-color 400ms cubic-bezier(0.4, 0, 0.2, 1), color 400ms cubic-bezier(0.4, 0, 0.2, 1)",
       }}
     >
       <Story />
@@ -62,13 +68,18 @@ const preview: Preview = {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
+      layout: 'fullscreen',
     },
 
     backgrounds: {
       default: "dark",
+      // Статические hex-значения токенов Lumina Static
+      // (--color-background: dark #0b1326 / light #f8fafc);
+      // CSS-переменные здесь использовать нельзя — Storybook
+      // подставляет значение напрямую в style фрейма.
       values: [
-        { name: "Dark", value: "#131313" },
-        { name: "Light", value: "#f5f5f7" },
+        { name: "Dark", value: "#0b1326" },
+        { name: "Light", value: "#f8fafc" },
       ],
     },
 

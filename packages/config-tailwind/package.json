@@ -8,6 +8,7 @@
     "./tailwind.css": "./tailwind.css"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*"
+    "@repo/typescript-config": "workspace:*",
+    "tailwindcss": "^4.3.5"
   }
 }

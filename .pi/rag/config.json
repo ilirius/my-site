@@ -1,0 +1,12 @@
+{
+  "ragEnabled": true,
+  "ragTopK": 5,
+  "ragScoreThreshold": 0.1,
+  "ragAlpha": 0.4,
+  "extraExtensions": [],
+  "excludeExtensions": [],
+  "trackedPaths": [
+    "/home/gavrilov_i/.UserData/Documents/Development/ME/pixel-and-code"
+  ],
+  "excludePatterns": []
+}
