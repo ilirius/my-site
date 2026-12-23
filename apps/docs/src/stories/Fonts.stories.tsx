@@ -12,7 +12,7 @@ import type { ReactNode } from 'react';
  * Витрина подключает quark `@repo/ui/quarks/fonts` и вешает его классы
  * переменных на обёртку: так проверяется резолвинг подпути в Storybook.
  * Сами `@font-face` объявлены вручную в `.storybook/preview.css`, потому что
- * `@storybook/nextjs` подменяет `next/font` моком.
+ * `@storybook/nextjs-vite` не гарантирует CSS шрифта из `next/font`.
  */
 
 const CYRILLIC =
@@ -92,7 +92,7 @@ function Shell({
 /** Подпись образца: имя проверки + метрика ступени. */
 function SampleLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="font-mono text-[11px] leading-4 text-on-surface-variant">
+    <span className="font-mono text-[11px] leading-4 text-on-primary">
       {children}
     </span>
   );
@@ -100,7 +100,7 @@ function SampleLabel({ children }: { children: ReactNode }) {
 
 function StepRow({ step }: { step: TypeStep }) {
   return (
-    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-5">
+    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant p-5">
       <div className="flex flex-wrap items-baseline gap-3 border-b border-outline-variant pb-2">
         <code className="font-mono text-title-md">.{step.className}</code>
         <span className="text-body-md text-on-surface-variant">
@@ -160,14 +160,14 @@ const MonoShowcase = () => (
     title="⌘ Geist Mono — моноширинная гарнитура"
     lead="Утилита font-mono ведёт на токен --font-mono (var(--font-geist-mono), «Geist Mono», ui-monospace). Используется для кода, путей, идентификаторов и числовых таблиц."
   >
-    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-5">
+    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant p-5">
       <SampleLabel>Код · font-mono text-body-md</SampleLabel>
-      <pre className="overflow-x-auto rounded-md bg-surface-container-high p-4">
+      <pre className="overflow-x-auto rounded-md bg-on-surface-variant p-4">
         <code className="font-mono text-body-md">{CODE_SAMPLE}</code>
       </pre>
     </section>
 
-    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-5">
+    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant p-5">
       <SampleLabel>Моно-цифры · font-mono text-headline-lg tabular-nums</SampleLabel>
       <div className="flex flex-wrap gap-8">
         <p className="font-mono text-headline-lg">{DIGITS}</p>
@@ -175,7 +175,7 @@ const MonoShowcase = () => (
       </div>
     </section>
 
-    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-container p-5">
+    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant p-5">
       <SampleLabel>Кириллица · font-mono text-body-lg</SampleLabel>
       <p className="font-mono text-body-lg">{CYRILLIC}</p>
     </section>

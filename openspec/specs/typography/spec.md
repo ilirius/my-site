@@ -78,7 +78,7 @@
 
 ### Requirement: Шрифты в Storybook
 
-`apps/docs/.storybook/preview.css` SHALL объявлять `@font-face` для Geist и Geist Mono, ссылаясь на те же файлы из `packages/ui/src/assets/fonts/geist/`, поскольку `@storybook/nextjs` подменяет `next/font`. Конфигурация `.storybook/main.ts` SHALL разрешать подпуть `@repo/ui/quarks/fonts`.
+`apps/docs/.storybook/preview.css` SHALL объявлять `@font-face` для Geist и Geist Mono, ссылаясь на те же файлы из `packages/ui/src/assets/fonts/geist/`, поскольку `@storybook/nextjs-vite` не гарантирует CSS шрифта из `next/font`. Конфигурация `.storybook/main.ts` SHALL разрешать подпуть `@repo/ui/quarks/fonts` через `viteFinal`.
 
 #### Scenario: Сторис отображается со шрифтом дизайн-системы
 

@@ -9,7 +9,7 @@ context: |
   ## Технический стек
   - Монорепо: Turborepo + pnpm workspaces
   - Приложение портфолио: Next.js 16 (SSG как SPA, одна страница с якорными секциями: Hero, About, Experience, Projects, Tech Stack, Contact)
-  - Документация компонентов: Storybook в apps/docs (с @storybook/nextjs)
+  - Документация компонентов: Storybook в apps/docs (с @storybook/nextjs-vite)
   - Язык: TypeScript 5 (strict: true)
   - UI: React 19
   - Стили: Tailwind CSS v4 + токены Lumina Static (packages/config-tailwind)

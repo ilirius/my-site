@@ -119,7 +119,12 @@
 
 ### Requirement: Storybook для документирования компонентов
 
-Проект SHALL использовать Storybook с `@storybook/nextjs` в apps/docs для документирования и разработки компонентов `@repo/ui`. Приложение docs НЕ использует Next.js как рантайм — все скрипты `dev` и `build` отдают Storybook.
+Проект SHALL использовать Storybook с `@storybook/nextjs-vite` (Vite-фреймворк) в apps/docs для документирования и разработки компонентов `@repo/ui`. Приложение docs НЕ использует Next.js как рантайм — все скрипты `dev` и `build` отдают Storybook.
+
+#### Scenario: Алиасы `@repo/*` настроены под Vite
+
+- **WHEN** `apps/docs/.storybook/main.ts` настраивает разрешение модулей
+- **THEN** используется хук `viteFinal` (не `webpackFinal`) и алиасы `@repo/ui/quarks/fonts`, `@repo/config-tailwind`, `@repo/ui` объявляются в порядке от частного к общему
 
 #### Scenario: Запуск Storybook
 

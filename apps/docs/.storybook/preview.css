@@ -1,10 +1,10 @@
 /**
  * Шрифты дизайн-системы «Lumina Static» для Storybook.
  *
- * `@storybook/nextjs` подменяет `next/font` моком, поэтому quark
- * `@repo/ui/quarks/fonts` не отдаёт реальный CSS шрифта: `@font-face`
- * объявляется вручную и указывает на те же файлы, что и quark
- * (`packages/ui/src/assets/fonts/geist/`, SIL OFL 1.1).
+ * `@storybook/nextjs-vite` обрабатывает `next/font` частично (без опции
+ * `fallback`), поэтому quark `@repo/ui/quarks/fonts` не гарантирует CSS
+ * шрифта в сторис: `@font-face` объявляется вручную и указывает на те же
+ * файлы, что и quark (`packages/ui/src/assets/fonts/geist/`, SIL OFL 1.1).
  *
  * Имена семейств совпадают с fallback-цепочкой токенов
  * `--font-sans` / `--font-mono` из `@repo/config-tailwind/tailwind.css`,

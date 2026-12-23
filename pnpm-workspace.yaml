@@ -11,9 +11,9 @@ allowBuilds:
   sharp: true
 
 minimumReleaseAgeExclude:
-  - '@storybook/builder-webpack5@11.1.0'
-  - '@storybook/core-webpack@11.1.0'
-  - '@storybook/nextjs@11.1.0'
-  - '@storybook/preset-react-webpack@11.1.0'
+  - '@storybook/builder-vite@11.1.0'
+  - '@storybook/nextjs-vite@11.1.0'
   - '@storybook/react@11.1.0'
+  - '@storybook/react-vite@11.1.0'
   - storybook@11.1.0
+  - vite-plugin-storybook-nextjs@11.1.0

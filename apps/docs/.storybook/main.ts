@@ -1,4 +1,4 @@
-import type { StorybookConfig } from "@storybook/nextjs";
+import type { StorybookConfig } from "@storybook/nextjs-vite";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -23,7 +23,7 @@ const config: StorybookConfig = {
   ],
 
   framework: {
-    name: "@storybook/nextjs",
+    name: "@storybook/nextjs-vite",
     options: {},
   },
 
@@ -36,25 +36,57 @@ const config: StorybookConfig = {
   },
 
   /**
-   * Резолвинг алиасов @repo/* — чтобы Storybook
+   * Резолвинг алиасов @repo/* в Vite — чтобы Storybook
    * видел Tailwind-конфиг и компоненты из соседнего пакета.
    */
-  webpackFinal: async (config) => {
+  viteFinal: async (config) => {
+    const projectAliases = [
+      // Подпуть объявляется ПЕРЕД `@repo/ui`: alias-массив Vite
+      // применяется по порядку, и более общий ключ перехватил бы `@repo/ui/quarks/fonts`.
+      {
+        find: "@repo/ui/quarks/fonts",
+        replacement: path.resolve(
+          __dirname,
+          "../../../packages/ui/src/quarks/fonts/index.ts",
+        ),
+      },
+      {
+        find: "@repo/config-tailwind",
+        replacement: path.resolve(__dirname, "../../../packages/config-tailwind"),
+      },
+      {
+        find: "@repo/ui",
+        replacement: path.resolve(__dirname, "../../../packages/ui/src/index.ts"),
+      },
+    ];
+
+    const existingAliases = Array.isArray(config.resolve?.alias)
+      ? config.resolve.alias
+      : Object.entries(config.resolve?.alias ?? {}).map(
+          ([find, replacement]) => ({
+            find,
+            replacement: replacement as string,
+          }),
+        );
+
     config.resolve = config.resolve ?? {};
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      // Подпуть объявляется ПЕРЕД `@repo/ui`: webpack сверяет alias
-      // по префиксу, и более общий ключ перехватил бы `@repo/ui/quarks/fonts`.
-      "@repo/ui/quarks/fonts": path.resolve(
-        __dirname,
-        "../../../packages/ui/src/quarks/fonts/index.ts",
-      ),
-      "@repo/config-tailwind": path.resolve(
-        __dirname,
-        "../../../packages/config-tailwind",
-      ),
-      "@repo/ui": path.resolve(__dirname, "../../../packages/ui/src/index.ts"),
+    config.resolve.alias = [...projectAliases, ...existingAliases];
+
+    /**
+     * Обход бага `vite-plugin-storybook-nextjs`: виртуальный модуль `next/font/local`
+     * превращается в чанк с именем из base64-опций шрифта (у Geist это длинный JSON
+     * с массивом `fallback`), и имя файла превышает лимит ФС (ENAMETOOLONG).
+     * Оставляем в имени чанка только хеш.
+     */
+    config.build = config.build ?? {};
+    config.build.rollupOptions = {
+      ...config.build.rollupOptions,
+      output: {
+        ...config.build.rollupOptions?.output,
+        chunkFileNames: "assets/[hash].js",
+      },
     };
+
     return config;
   },
 };
