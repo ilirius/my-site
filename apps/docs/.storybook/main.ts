@@ -40,15 +40,21 @@ const config: StorybookConfig = {
    * видел Tailwind-конфиг и компоненты из соседнего пакета.
    */
   webpackFinal: async (config) => {
-    if (config.resolve?.alias) {
-      Object.assign(config.resolve.alias, {
-        "@repo/config-tailwind": path.resolve(
-          __dirname,
-          "../../../packages/config-tailwind",
-        ),
-        "@repo/ui": path.resolve(__dirname, "../../../packages/ui/src/index.ts"),
-      });
-    }
+    config.resolve = config.resolve ?? {};
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      // Подпуть объявляется ПЕРЕД `@repo/ui`: webpack сверяет alias
+      // по префиксу, и более общий ключ перехватил бы `@repo/ui/quarks/fonts`.
+      "@repo/ui/quarks/fonts": path.resolve(
+        __dirname,
+        "../../../packages/ui/src/quarks/fonts/index.ts",
+      ),
+      "@repo/config-tailwind": path.resolve(
+        __dirname,
+        "../../../packages/config-tailwind",
+      ),
+      "@repo/ui": path.resolve(__dirname, "../../../packages/ui/src/index.ts"),
+    };
     return config;
   },
 };

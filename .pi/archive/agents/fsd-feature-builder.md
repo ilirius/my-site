@@ -2,7 +2,7 @@
 name: fsd-feature-builder
 display_name: FSD Feature Builder (Дизайнер Фич)
 description: Создание интерактивных и бизнес-компонентов во внутренних слоях FSD (widgets, features, entities, shared) из чистого UI @repo/ui и бизнес-логики
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: high
 max_turns: 8
 include_system_prompt: false

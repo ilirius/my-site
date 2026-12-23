@@ -2,7 +2,7 @@
 name: ui-pure-coder
 display_name: Next.js UI Coder (Atomic Design)
 description: Верстальщик presentational/dumb React-компонентов для @repo/ui по методологии Atomic Design, Tailwind и анимациям Vercel с прямой поддержкой Next.js (next/link, next/image, next/font, use client) строго внутри packages/ui/src
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: off
 max_turns: 8
 include_system_prompt: false

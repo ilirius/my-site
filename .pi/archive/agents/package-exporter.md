@@ -2,7 +2,7 @@
 name: package-exporter
 display_name: UI Package Export Engineer
 description: Релиз-инженер публичного контракта @repo/ui: автоматическое добавление реэкспортов новых компонентов в packages/ui/src/index.ts
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: off
 max_turns: 3
 include_system_prompt: false

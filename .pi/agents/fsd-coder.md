@@ -1,7 +1,7 @@
 ---
 name: fsd-coder
 description: High-velocity app developer building unidirectional feature states, widgets, and pages within FSD application boundaries
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: medium
 max_turns: 15
 include_system_prompt: false

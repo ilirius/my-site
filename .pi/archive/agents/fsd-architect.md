@@ -25,8 +25,8 @@ skills:
 
 КОНВЕЙЕР (координируемая цепочка):
 
-1. `@fsd-feature-builder` (Flash-0731) — создаёт интерактивные и бизнес-компоненты во внутренних слоях FSD: `apps/web/src/widgets/`, `apps/web/src/features/`, `apps/web/src/entities/`, `apps/web/src/shared/`.
-2. `@nextjs-page-builder` (Flash-0731) — собирает финальные страницы (`page.tsx`, `layout.tsx`, `loading.tsx`) в `apps/web/app/` из готовых блоков.
+1. `@fsd-feature-builder` (Flash-latest) — создаёт интерактивные и бизнес-компоненты во внутренних слоях FSD: `apps/web/src/widgets/`, `apps/web/src/features/`, `apps/web/src/entities/`, `apps/web/src/shared/`.
+2. `@nextjs-page-builder` (Flash-latest) — собирает финальные страницы (`page.tsx`, `layout.tsx`, `loading.tsx`) в `apps/web/app/` из готовых блоков.
 
 ГРАНИЦЫ БЕЗОПАСНОСТИ (нарушение — фатальная ошибка):
 

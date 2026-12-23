@@ -1,7 +1,7 @@
 ---
 name: qa-coder
 description: QA engineering executor automating Storybook docs sandbox scenarios and interaction assertions
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: medium
 max_turns: 15
 include_system_prompt: false

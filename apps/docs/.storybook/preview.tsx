@@ -2,6 +2,8 @@ import type { Preview } from "@storybook/react";
 import { useEffect } from "react";
 import "../src/styles/globals.css";
 
+import './preview.css'
+
 /**
  * Storybook Preview — базовый (дизайн-токены не выбраны).
  *

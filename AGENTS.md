@@ -4,7 +4,7 @@ This file defines the strict production-ready code standards for the pnpm + Turb
 
 ## Section 1: Architectural Layer Rules
 
-1. **packages/ui (Atomic Design):** Only pure Atoms and Molecules are allowed. Components must be "dumb", stateless, and free of any network or business logic. Styling must use Tailwind CSS tokens exclusively. Imports from `apps/*` are strictly forbidden.
+1. **packages/ui (Atomic Design):** Layers are `quarks` (design tokens and static assets, no rendering), `atoms`, and `molecules`. Only pure Atoms and Molecules are allowed as components. Components must be "dumb", stateless, and free of any network or business logic. Styling must use Tailwind CSS tokens exclusively. Quarks must not import from `atoms`/`molecules`/`organisms`; binary assets live in `src/assets/`. Imports from `apps/*` are strictly forbidden.
 2. **apps/web (Feature-Sliced Design - FSD):** Code must strictly reside in layers (shared, entities, features, widgets, pages). Upper layers cannot be imported into lower layers. All state (Zustand/Redux) and data structures must strictly implement types from the local `OpenSpec`.
 3. **apps/docs (Storybook & TDD):** Every component must have a `*.stories.tsx` file. Storybook `args` and mock data must be mirrored from `OpenSpec` examples. 100% test coverage via interaction testing (`@storybook/test` + Vitest/Playwright runner) is mandatory.
 

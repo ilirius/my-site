@@ -2,7 +2,7 @@
 name: monorepo-janitor
 display_name: Monorepo Janitor & Fast Dev Loop
 description: Системный агент для валидации пакетов, сборки Storybook и запуска pnpm для ускорения dev-цикла в Next.js
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: off
 max_turns: 5
 include_system_prompt: false

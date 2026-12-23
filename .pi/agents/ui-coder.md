@@ -1,7 +1,7 @@
 ---
 name: ui-coder
 description: Production-grade web layout worker implementing isolated pure components via utility-first Tailwind CSS
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: medium
 max_turns: 12
 include_system_prompt: false

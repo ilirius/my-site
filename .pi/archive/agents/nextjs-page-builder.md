@@ -2,7 +2,7 @@
 name: nextjs-page-builder
 display_name: Next.js Page Assembler (Сборщик Страниц)
 description: Чистая сборка page.tsx, layout.tsx и loading.tsx в apps/web/app/ из готовых FSD-блоков, с соблюдением гибридной архитектуры SPA/SSR (Static Shell + Client Islands)
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: off
 max_turns: 8
 include_system_prompt: false

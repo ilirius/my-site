@@ -2,7 +2,7 @@
 name: storybook-test-writer
 display_name: Storybook & TDD Test Writer
 description: Создание историй CSF 3 и play()-тестов в apps/docs по методологии TDD Red-Green-Refactor, с валидацией через @monorepo-janitor
-model: routerai/deepseek/deepseek-v4-flash-0731
+model: routerai/deepseek/deepseek-v4-flash-latest
 thinking: off
 max_turns: 8
 include_system_prompt: false
