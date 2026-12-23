@@ -1,0 +1,15 @@
+/**
+ * Tailwind-энтрипоинт приложения (apps/web).
+ *
+ * Почему не импортируем `@repo/config-tailwind/tailwind.css` напрямую:
+ * postcss-loader ищет PostCSS-конфиг от каталога обрабатываемого CSS-файла
+ * (packages/config-tailwind), где postcss.config.mjs нет — Tailwind не запускается
+ * и в бандл попадает сырой CSS с `@import "tailwindcss"` / `@theme`.
+ * Файл внутри apps/web → находится apps/web/postcss.config.mjs.
+ *
+ * `@source` обязателен: Tailwind v4 сканирует контент от base (process.cwd()),
+ * поэтому классы из соседнего пакета @repo/ui иначе не попадут в сборку.
+ */
+@import "@repo/config-tailwind/tailwind.css";
+
+@source "../../../../packages/ui/src";
