@@ -15,7 +15,7 @@ import type { Meta, StoryObj } from '@storybook/react';
  */
 
 const MaterialIconTable = () => (
-  <div className="flex min-h-screen flex-col gap-8 bg-[var(--color-background)] p-8 text-[var(--color-on-background)]">
+  <div className="flex min-h-screen flex-col gap-8 bg-background p-8 text-on-background">
     <header className="flex flex-col gap-2">
       <h1 className="text-[32px] font-bold leading-10 tracking-tight">
         ◆ Иконки — Lumina Static
@@ -30,11 +30,11 @@ const MaterialIconTable = () => (
 
     <table className="w-full border-collapse text-left">
       <thead>
-        <tr className="border-b border-[var(--color-outline-variant)]">
-          <th className="w-[96px] py-3 pr-4 text-sm font-semibold uppercase tracking-[0.1em] text-[var(--color-on-surface-variant)]">
+        <tr className="border-b border-outline">
+          <th className="w-12 py-3 pr-4 text-sm font-semibold uppercase tracking-[0.1em] text-on-surface-variant">
             Иконка
           </th>
-          <th className="py-3 text-sm font-semibold uppercase tracking-[0.1em] text-[var(--color-on-surface-variant)]">
+          <th className="py-3 text-sm font-semibold uppercase tracking-[0.1em] text-on-surface-variant">
             Описание
           </th>
         </tr>
@@ -43,10 +43,10 @@ const MaterialIconTable = () => (
         {ICON_NAMES.map((name) => (
           <tr
             key={name}
-            className="border-b border-[var(--color-outline-variant)]/40 align-middle"
+            className="border-b border-outline-variant/40 align-middle"
           >
             <td className="py-3 pr-4">
-              <span className="inline-flex size-12 items-center justify-center rounded-lg border border-[var(--color-outline-variant)] bg-[var(--color-surface-container)] text-[var(--color-primary)]">
+              <span className="inline-flex size-12 items-center justify-center rounded-lg border border-outline-variant bg-surface-container text-primary">
                 <Icon name={name} size="md" />
               </span>
             </td>
@@ -55,7 +55,7 @@ const MaterialIconTable = () => (
                 <code className="font-mono text-[13px] leading-5">
                   {name}
                 </code>
-                <span className="text-sm leading-5 text-[var(--color-on-surface-variant)]">
+                <span className="text-sm leading-5 text-on-surface-variant">
                   {ICONS[name].description}
                 </span>
               </div>
@@ -83,7 +83,7 @@ const NAV_ICONS = [
 ] as const;
 
 const FilledShowcase = () => (
-  <div className="flex min-h-screen flex-col gap-8 bg-[var(--color-background)] p-8 text-[var(--color-on-background)]">
+  <div className="flex min-h-screen flex-col gap-8 bg-background p-8 text-on-background">
     <header className="flex flex-col gap-2">
       <h2 className="text-xl font-semibold">
         Контурная и залитая форма (FILL 0 / FILL 1)
@@ -99,7 +99,7 @@ const FilledShowcase = () => (
       {NAV_ICONS.map((name) => (
         <div
           key={name}
-          className="flex w-[132px] flex-col items-center gap-3 rounded-xl border border-[var(--color-outline-variant)] bg-[var(--color-surface-container)] p-4"
+          className="flex w-[132px] flex-col items-center gap-3 rounded-xl border border-outline-variant bg-surface-container p-4"
         >
           <div className="flex items-center gap-4">
             <Icon name={name} size="lg" />
@@ -107,7 +107,7 @@ const FilledShowcase = () => (
               name={name}
               size="lg"
               filled
-              className="text-[var(--color-primary-container)]"
+              className="text-primary-container"
             />
           </div>
           <code className="font-mono text-[12px]">{name}</code>
@@ -118,7 +118,7 @@ const FilledShowcase = () => (
 );
 
 const SizesShowcase = () => (
-  <div className="flex min-h-screen flex-col gap-8 bg-[var(--color-background)] p-8 text-[var(--color-on-background)]">
+  <div className="flex min-h-screen flex-col gap-8 bg-background p-8 text--on-background">
     <h2 className="text-xl font-semibold">Размеры</h2>
     <div className="flex flex-wrap items-end gap-8">
       {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (

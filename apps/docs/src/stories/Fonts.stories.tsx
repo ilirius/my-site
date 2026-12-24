@@ -78,7 +78,16 @@ function Shell({
 }) {
   return (
     <div
-      className={`${geist.variable} ${geistMono.variable} flex min-h-screen flex-col gap-10 bg-background p-8 font-sans text-on-background`}
+      className={`
+        ${geist.variable}
+        ${geistMono.variable}
+        flex min-h-screen
+        flex-col gap-10
+        bg-background
+        p-8
+        font-sans
+        text-on-background
+        `}
     >
       <header className="flex flex-col gap-2">
         <h1 className="text-headline-lg">{title}</h1>
@@ -92,7 +101,13 @@ function Shell({
 /** Подпись образца: имя проверки + метрика ступени. */
 function SampleLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="font-mono text-[11px] leading-4 text-on-primary">
+    <span className="
+      font-mono
+      text-[11px]
+      leading-4
+      text-blue-950
+      dark:text-primary
+    ">
       {children}
     </span>
   );
@@ -100,10 +115,20 @@ function SampleLabel({ children }: { children: ReactNode }) {
 
 function StepRow({ step }: { step: TypeStep }) {
   return (
-    <section className="flex flex-col gap-4 rounded-lg border border-outline-variant p-5">
+    <section className="
+      flex
+      flex-col
+      gap-4
+      rounded-lg
+      border
+      border-outline-variant
+      p-5
+      bg-background
+      light:bg-on-background
+    ">
       <div className="flex flex-wrap items-baseline gap-3 border-b border-outline-variant pb-2">
         <code className="font-mono text-title-md">.{step.className}</code>
-        <span className="text-body-md text-on-surface-variant">
+        <span className="text-body-md text-on-primary dark:text-on-surface-variant">
           {step.metrics}
         </span>
       </div>
@@ -162,7 +187,7 @@ const MonoShowcase = () => (
   >
     <section className="flex flex-col gap-4 rounded-lg border border-outline-variant p-5">
       <SampleLabel>Код · font-mono text-body-md</SampleLabel>
-      <pre className="overflow-x-auto rounded-md bg-on-surface-variant p-4">
+      <pre className="overflow-x-auto rounded-md light:bg-on-surface-variant bg-on-primary p-4">
         <code className="font-mono text-body-md">{CODE_SAMPLE}</code>
       </pre>
     </section>
