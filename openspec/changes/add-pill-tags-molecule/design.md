@@ -9,8 +9,8 @@
 - Стили — Tailwind v4 + токены Lumina Static из `@repo/config-tailwind/tailwind.css`: `--radius-lg: 1rem`, семантические пары `--color-primary/--color-on-primary`, `--color-secondary/--color-on-secondary`, `--color-tertiary/--color-on-tertiary`, `--color-surface*`, `--color-on-surface`; `@custom-variant dark (&:where(.dark, .dark *))`.
 - `apps/docs/src/styles/globals.css` уже включает `@source "../../../../packages/ui/src"`, декоратор темы — `apps/docs/.storybook/preview.tsx`. Стори лежат в `apps/docs/src/stories/` (`Colors`, `Fonts`, `Icons`, `Welcome`).
 - Тесты `packages/ui` — Vitest, `environment: "node"`, рендер через `renderToStaticMarkup` из `react-dom/server` (см. `atoms/icon/icon.test.ts`). DOM-окружения и `@testing-library/react` в пакете нет.
-- `.stitch/DESIGN.md` → «Pill Tags»: full-pill, фон 10% opacity акцента, контрастный текст, без рамки, non-interactive, при hover родительской карточки — subtle shift/brighten.
-- `.stitch/DESIGN.md` → «Bento Cards»: `rounded-lg`, 1px border, hover-бордер переходит в акцент; карточка — родитель для тегов.
+- Дизайн-система Stitch «Kinetic Portfolio System» (проект `8294668701324244131`, asset `f6654364e16c4c6bbd404f4d3115b729`) → «Pill Tags»: full-pill, фон 10% opacity акцента, контрастный текст, без рамки, non-interactive, при hover родительской карточки — subtle shift/brighten.
+- Там же → «Bento Cards»: `rounded-lg`, 1px border, hover-бордер переходит в акцент; карточка — родитель для тегов.
 - Legacy `src/components/TagItem.tsx` рендерит `<span class="tag" rel="tag">{text}</span><span class="comma">,</span>` и используется в `src/pages/About.tsx`.
 
 ## Goals / Non-Goals
@@ -31,7 +31,7 @@
 ## Decisions
 
 **1. Имя компонента — `TagItem`, а не `Chip`/`Tag`.**
-`openspec/specs/architecture/spec.md` уже закрепляет `TagItem` в списке планируемых molecules, а `.stitch/DESIGN.md` использует термин «Pill Tags». Альтернатива — назвать `Chip` (как в пользовательском запросе) — отвергнута: потребовала бы дельты к `architecture` и расходилась бы с макетной терминологией. «Chips (Tags)» фиксируем как синоним в описании сторис.
+`openspec/specs/architecture/spec.md` уже закрепляет `TagItem` в списке планируемых molecules, а дизайн-система Stitch («Kinetic Portfolio System») использует термин «Pill Tags». Альтернатива — назвать `Chip` (как в пользовательском запросе) — отвергнута: потребовала бы дельты к `architecture` и расходилась бы с макетной терминологией. «Chips (Tags)» фиксируем как синоним в описании сторис.
 
 **2. Компонент остаётся «глупым» серверным компонентом без `'use client'`.**
 Тег неинтерактивен и не имеет состояния, поэтому директива `'use client'` не нужна — это важно для статического экспорта `apps/web` и для того, чтобы тег можно было рендерить внутри серверных секций. Альтернатива — сделать клиентским ради собственного hover-эффекта — отвергнута: hover реализуется CSS-утилитами.

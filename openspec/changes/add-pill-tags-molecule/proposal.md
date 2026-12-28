@@ -7,7 +7,7 @@
 ## What Changes
 
 - Новая молекула `TagItem` в `@repo/ui` (`packages/ui/src/molecules/tag-item/`) — первый компонент слоя molecules.
-- Форма и палитра по `.stitch/DESIGN.md` («Pill Tags»): full-pill, фон — акцентный цвет с прозрачностью ~10%, высококонтрастный текст, без бордера, non-interactive.
+- Форма и палитра по дизайн-системе Stitch «Kinetic Portfolio System» (проект `8294668701324244131`, asset `f6654364e16c4c6bbd404f4d3115b729`), раздел «Pill Tags»: full-pill, фон — акцентный цвет с прозрачностью ~10%, высококонтрастный текст, без бордера, non-interactive.
 - Публичный экспорт из корня `@repo/ui` и через подпуть `@repo/ui/molecules/tag-item`.
 - Storybook-витрина в `apps/docs`: Default, длинный текст, группа тегов внутри Bento Card, hover-состояние родителя, Light/Dark.
 - Vitest-проверки молекулы в `packages/ui` (по образцу `atoms/icon/icon.test.ts`).
