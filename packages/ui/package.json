@@ -4,7 +4,8 @@
   "private": true,
   "exports": {
     ".": "./src/index.ts",
-    "./quarks/fonts": "./src/quarks/fonts/index.ts"
+    "./quarks/fonts": "./src/quarks/fonts/index.ts",
+    "./molecules/tag-item": "./src/molecules/tag-item/index.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
