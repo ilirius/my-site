@@ -53,7 +53,12 @@ All agents share a single source of truth for local skills located in `.agents/s
 Both indexes auto-update: codegraph via the MCP server watcher (`codegraph serve --mcp`, started per Pi session) plus `.githooks/{post-commit,post-merge,post-checkout}` -> `codegraph sync` (enabled with `git config core.hooksPath .githooks`); pi-knowledge via its daemon file watcher (`PI_KNOWLEDGE_WATCH=true` in `~/.config/environment.d/pi-knowledge.conf`).
 - **Code structure / symbols / call paths / "where is X used":** call `codegraph_explore` first. It returns verbatim on-disk source grouped by file + call flow in one call — do not re-`Read` files it already returned. Its index covers code/config only, NOT `openspec/`, `*.md` specs, or CSS design tokens.
 - **Semantic / design / spec questions** (OpenSpec requirements, architecture rules, conventions, "how should X work"): call `knowledge_search` (`knowledge_symbol_search` for exact identifiers first; `kb_id: pixel-and-code`).
-- **Fallback:** `grep`/`find`/`read` for exact strings, excluded paths (`openspec/`, `*.md`), or when an index is stale (`codegraph status`, `knowledge_status`).
+- **Fallback (variant B, deterministic shut-off):** `grep`/`find`/`read` is allowed ONLY if at least one of these holds — otherwise it is a rule violation:
+  1. **Non-indexed path allowlist:** `openspec/**`, `**/*.md`, `**/*.css`, `**/*.html`, `public/**`, lockfiles (`pnpm-lock.yaml`, `package-lock.json`), `.stitch/**`, `scripts/reports/**`, legacy root `src/**`.
+  2. **`codegraph_explore` already tried** for the same query and returned empty/insufficient — cite the call in one line in the answer.
+  3. **Index really stale:** `codegraph status` prints `Index is out of date` / `knowledge_status` reports stale — then run `codegraph sync -q .` / `knowledge_update` first and grep only while the refresh runs.
+  "It's just an exact string" is NOT a valid reason on its own: if the path is indexed code, call `codegraph_explore` first.
+- **Legacy root `src/**` (dead CRA code, 58 files) is excluded from BOTH search and indexing:** codegraph ignores it via repo-root `codegraph.json` (`"exclude": ["/src/"]`), the KB ignores it via `exclude_paths: ["src"]` in `source_options`. Never grep it, never read it, never reuse code from it — the live Next.js app is `apps/web/src/**` + `apps/web/app/**`, UI primitives are in `packages/ui`.
 - **Manual refresh:** `codegraph sync -q .` and `knowledge_update` (watchers normally cover this); `node scripts/bench-code-intel.mjs` re-runs the retrieval benchmark (`scripts/reports/code-intel-bench.md`).
 - **After a pi-knowledge upgrade:** re-run `scripts/patch-pi-knowledge.sh` (q8 embedding dtype patch is lost on update) and re-index the KB.
 
