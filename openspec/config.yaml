@@ -23,10 +23,9 @@ context: |
 
   ## Архитектура
   - Монорепо: apps/web, apps/docs, packages/ui, packages/config-tailwind, packages/eslint-config, packages/typescript-config
-  - apps/web: Feature-Sliced Design (_app → _pages → widgets → features → entities → shared; widgets — целевой слой, создаётся по мере наполнения)
-  - packages/ui (@repo/ui): Atomic Design (atoms → molecules → organisms; целевая структура, на текущий момент только точка входа src/index.ts)
-  - Граница: widgets в apps/web используют organisms из @repo/ui
-  - Колокация стилей (Tailwind-классы рядом с компонентами)
+  - apps/web: Feature-Sliced Design (shared → entities → features → widgets → pages; widgets — целевой слой, создаётся по мере наполнения)
+  - packages/ui (@repo/ui): Atomic Design (quarks → atoms → molecules; organisms запрещены, молекулы собираются на страницах apps/web)
+  - Канон архитектурных ограничений — AGENTS.md (раздел Architectural Layer Rules)
   - src/ — наследие CRA, референс для миграции
 
   ## Сборка и деплой
