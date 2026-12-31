@@ -1,0 +1,4 @@
+#!/bin/sh
+# Installed via `git config core.hooksPath .githooks`
+script_dir=$(dirname "$0")
+sh "$script_dir/_codegraph-sync.sh"

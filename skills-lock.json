@@ -1,5 +1,12 @@
 {
   "skills": {
+    "agent-eval": {
+      "commit": "2fd1e79d33ad26e7984ceb24e7706bdfe07d1b8f",
+      "computedHash": "ce559ff6a89d8acfd9ad5c2c47f1ed22fe573d64d2a65966a08682953468b65d",
+      "skillPath": ".claude/skills/agent-eval/SKILL.md",
+      "source": "colbymchenry/codegraph",
+      "sourceType": "github"
+    },
     "atomic-design-integration": {
       "commit": "a4df6472611513893a602e5cfe48a75a0a43f75f",
       "computedHash": "0a0ff8ffbe625a3e9ecd2498c8249209a170d1d5024fad3228e2176751f5d182",
