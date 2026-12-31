@@ -1,4 +1,4 @@
-import { geist, geistMono } from '@repo/ui/quarks/fonts';
+import { inter, geistMono } from '@repo/ui/quarks/fonts';
 import type { Meta, StoryObj } from '@storybook/react';
 import type { ReactNode } from 'react';
 
@@ -79,7 +79,7 @@ function Shell({
   return (
     <div
       className={`
-        ${geist.variable}
+        ${inter.variable}
         ${geistMono.variable}
         flex min-h-screen
         flex-col gap-10
@@ -246,7 +246,7 @@ const FallbackShowcase = () => (
 );
 
 const meta: Meta<typeof TypographyScale> = {
-  title: 'Docs/Fonts',
+  title: 'Quarks/Fonts',
   component: TypographyScale,
   tags: ['autodocs'],
 };

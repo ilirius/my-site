@@ -1,1 +1,1 @@
-export { geist, geistMono } from "./fonts";
+export { inter, geistMono } from "./fonts";

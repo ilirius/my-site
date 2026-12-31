@@ -1,8 +1,10 @@
 /**
  * Tailwind CSS v4 — базовый конфиг.
  *
- * Дизайн-токены будут добавлены после переосмысления проекта и архитектуры.
- * Tailwind v4 конфигурируется преимущественно через @theme в tailwind.css.
+ * Дизайн-токены «Kinetic Portfolio System» живут в `tailwind.css`
+ * (`@theme` + блоки тем `:root`/`.dark` + `@layer base`/`@layer components`),
+ * см. `openspec/changes/adopt-kinetic-portfolio-layout/design.md` §3–§5.
+ * Здесь остаётся только конфиг для инструментов, читающих JS-конфиг.
  */
 
 /** @type {import('tailwindcss').Config} */

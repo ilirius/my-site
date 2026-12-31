@@ -17,14 +17,51 @@
     types strictly bound to `OpenSpec`.
   - `apps/docs`: Mandatory `*.stories.tsx` + `@storybook/test` interaction coverage for every
     component.
-- **Token Hygiene:** Pass subagents only their scoped section from
-  `openspec/changes/<feature>/tasks.md`.
+- **Token Hygiene:** Pass subagents only their scoped section from `openspec/changes/<feature>/tasks.md`.
+- **OpenSpec via CLI, not file loops:** There is no native OpenSpec tool — the CLI is invoked through
+  `bash`. Always prefer the structured commands over `for f in openspec/specs/*/spec.md; do grep/awk`:
+  `openspec list --specs --json`, `openspec list --changes --json`, `openspec show <change> --deltas-only --json`,
+  `openspec show <spec> --json --requirements`, `openspec show <change> --diff`, `openspec status --change <name> --all`,
+  `openspec validate <name> --strict`. Parse the JSON with `node -e`/`jq`. Raw `grep` over `openspec/**` is allowed
+  only for textual leftovers (e.g. stale `Lumina` / `#experience` strings) that the CLI cannot express.
+  Note: `openspec status <name>` is invalid — it requires `--change <name>` or `--all`.
+  Read the matching `.agents/skills/openspec-*/SKILL.md` before any mutation (`new change`, `sync`, `archive`,
+  `validate`); `architect`/`coder` have no `bash` tool, so the Main Router passes `openspec show --json` excerpts
+  in the spawn prompt.
 
 ## Architectural Decisions & Conventions
 
+- **[2026-12-31] Code Intelligence Routing:** Use `codegraph_explore` first for code structure/symbols/call paths (verbatim source in one call; index covers code+config only, not `openspec/*.md` or CSS tokens); use `knowledge_search`/`knowledge_symbol_search` (kb `pixel-and-code`) for semantic/spec/docs questions; `grep`/`read` as fallback.
+- **[2026-12-31] Index Auto-Update:** codegraph watcher lives in the `codegraph serve --mcp` server (Pi session) and offline freshness is covered by versioned `.githooks/{post-commit,post-merge,post-checkout}` -> `codegraph sync` (activated by `git config core.hooksPath .githooks`). pi-knowledge daemon watcher is enabled by `PI_KNOWLEDGE_WATCH=true` (`~/.config/environment.d/pi-knowledge.conf`); `knowledge_status` shows `Active watchers`.
+- **[2026-12-31] Retrieval Benchmark:** `node scripts/bench-code-intel.mjs` (or `pnpm bench:code-intel`) compares `codegraph explore` vs `pi-knowledge knowledge_search` vs `rg -l` over 8 ground-truth queries and writes `scripts/reports/code-intel-bench.{md,json}`.
+
 - **[YYYY-MM-DD] Monorepo Setup:** `pnpm` + Turborepo workspace (`packages/ui`, `apps/web`,
   `apps/docs`), Google Stitch layouts exported to `.stitch/latest_layout.json`.
+- **[2026-07-14] Subagent Config:** Project agents live in `.pi/agents/*.md`. Under provider `routerai`
+  use a canonical id: `routerai/deepseek/deepseek-v4.1-flash-1214` (pinned, == `~deepseek/deepseek-v4-flash-latest`,
+  newest cheapest reasoning tier, 3.4/13.6 RUB per 1M) for the architect; the non-`~` alias without suffix
+  is not in the catalog. Architect runs `thinking: xhigh` + `acceptanceRole: read-only`; coder `thinking: medium`.
+  Custom agents default to `inheritProjectContext: false`, so `AGENTS.md` is only visible when
+  `inheritProjectContext: true` is set explicitly. Delegation tool is `subagent` (singular;
+  `subagent_workflow` for parallel); there is no `stitch-extractor` agent — Stitch data is pulled via MCP `stitch_*` tools.
+  Global settings (~/.pi/agent/settings.json) define defaultModel `~deepseek/deepseek-v4-flash-latest`,
+  defaultThinkingLevel `medium`, and no `agentOverrides` — project settings are authoritative.
 
 ## Known Pitfalls & Workarounds
 
-- *(Add verified build/lint/test quirks or framework gotchas here as they are discovered.)*
+- **[2026-12-31] pi-knowledge MCP handshake:** stdio server requires a legacy `initialize` with `protocolVersion` in `2025-11-25 | 2025-06-18 | 2025-03-26` (not `2024-11-05`); after a legacy handshake no `params._meta` is needed. Requests must be line-delimited JSON and stdin must stay open until the response arrives.
+- **[2026-12-31] ripgrep via execFile:** always pass an explicit path (e.g. `.`) — with stdio pipe stdin `rg` searches stdin and hangs.
+- **[2026-12-31] pi-knowledge patch:** `scripts/patch-pi-knowledge.sh` (q8 embedding dtype) must be re-run after every pi-knowledge upgrade; re-index afterwards.
+- **[2026-12-31] Stale vs codegraph scope:** codegraph reports `Index is up to date` but never indexes markdown/OpenSpec/CSS — such queries must go to pi-knowledge or grep.
+
+## In-Progress Change: adopt-kinetic-portfolio-layout (branch `feat/adopt-kinetic-portfolio-layout`)
+
+- **[2026-12-31] Contract:** OpenSpec change `adopt-kinetic-portfolio-layout` is GREEN (`openspec validate --strict` passes): proposal.md + 12 delta specs (new capabilities `design-tokens`, `project-detail-page`, `portfolio-content`) + `design.md` (740 lines) + `tasks.md` (57 tasks). Gate 1 approved by user.
+- **Done (committed):** `packages/config-tailwind` (49 colours, light palette, adaptive overrides, effects layer in `@layer components`, `shadow-glow-*`/`animate-pulse-subtle`); `packages/ui` quarks (self-hosted `assets/fonts/inter/Inter-Variable.woff2`, `--font-inter`, `--font-geist-mono`, Geist Variable deleted) and atoms/molecules (`GlassPanel`, `SpotlightCard`, `TimelineDot`, `TagItem` variant accent|neutral, `ThemeSwitcher`, `NavItem`, `MetricCard`, `ProjectCard`; 79 vitest tests green); `apps/web` shared (Zod schemas, `app-state.tsx`), entities (profile/experience/project + registry), features (theme, settings-sheet, nav, timeline-observer, cursor-glow), `public/images/*`, zod dep, `images.unoptimized`.
+- **Next (not done):** `apps/web` widgets (Hero, Summary, ExperienceTimeline, Footer, SideNav, BottomNav, ProjectDetail) + `_pages`/routing (`/` and `/projects/[slug]`, `app/layout.tsx` must switch `geist` → `inter` quark — currently a type error), then `apps/docs` (17 Storybook tasks). Do NOT archive the change until those are complete.
+- **Gotcha:** subagent balance error 402 aborts architect/coder mid-run; verify `mcp__routerai__get_balance` before large delegations.
+- **[2026-12-31] apps/docs atoms stories (done):** `GlassPanel.stories.tsx` (Default/NoPadding/HoverGlow/WithContent), `SpotlightCard.stories.tsx` (Default/WithTagList + `play` pointerMove), `TimelineDot.stories.tsx` (Idle/Active). Storybook 11.1.0 exports `./test`, so interaction APIs must be imported from `storybook/test` — `@storybook/test` is NOT installed (design.md contract C5).
+- **[2026-12-31] SpotlightCard story harness:** the atom is a stateless server component and never writes `--mouse-x`/`--mouse-y` (that is `apps/web` `AmbientGlow`'s single delegated `pointermove` listener, design.md §11.1); `SpotlightCard.stories.tsx` therefore ships a local `SpotlightPointerStage` client harness mirroring that delegation (`closest('.spotlight-card')` + `getBoundingClientRect()` percentages, `50%` fallback for zero-size rects) so the play test asserts real behavior. Any future story for a pointer-driven effects class needs the same harness pattern.
+- **Gotcha (docs):** `.storybook/preview.css` still references the deleted `packages/ui/src/assets/fonts/geist/Geist-Variable.woff2`; `pnpm --filter docs build` passes anyway (Vite leaves the url unresolved), so the stale face must be fixed by the pending docs `preview.css` task, not by a build failure.
+- **Gotcha (spell):** root `pnpm run spell` (cspell) already fails on 11 Russian words in `apps/web/src/entities/**/model/*.data.ts`; docs-scope work must not be blocked by it and cspell.json is not to be edited for that.
+- **[2026-12-31] Storybook `title` taxonomy (decided):** story titles mirror the `packages/ui` layer — `Quarks/*` for design tokens/font modules (`Quarks/Colors`, `Quarks/Fonts`), `Atoms/*` / `Molecules/*` named after the exported component (`Atoms/Icon`, `Atoms/GlassPanel`, `Molecules/TagItem`), and `Docs/*` only for non-component pages (`Docs/Welcome`). Never use `Docs/*` for a component that exists in `packages/ui`.

@@ -62,6 +62,61 @@ describe('icons registry', () => {
   });
 });
 
+/**
+ * Глифы, обязательные для навигации и переключателя темы (design.md §2 C4:
+ * реестр уже полон, новые данные глифов не добавляются).
+ */
+const REQUIRED_GLYPHS = [
+  'home',
+  'account-tree',
+  'person',
+  'settings',
+  'arrow-back',
+  'location-on',
+  'work',
+  'dark-mode',
+  'light-mode',
+  'brightness-auto',
+  'check',
+] as const;
+
+/** Навигационные глифы: активный пункт навигации рисуется залитой формой. */
+const NAV_GLYPHS = ['home', 'account-tree', 'person', 'settings'] as const;
+
+describe('icons registry: навигационный набор', () => {
+  it('содержит все глифы навигации, темы и статуса', () => {
+    for (const name of REQUIRED_GLYPHS) {
+      const definition = ICONS[name];
+
+      expect(definition, `${name}: запись в реестре`).toBeDefined();
+      expect(ICON_NAMES, `${name}: публичный список имён`).toContain(name);
+      expect(definition.outlined, `${name}: outlined-путь`).toMatch(/^[Mm]/);
+    }
+  });
+
+  it('навигационные глифы имеют залитый вариант для активного пункта', () => {
+    for (const name of NAV_GLYPHS) {
+      const definition = ICONS[name];
+
+      expect('filled' in definition, `${name}: наличие filled`).toBe(true);
+      expect(definition.filled, `${name}: filled-путь`).toMatch(/^[Mm]/);
+      expect(
+        definition.filled,
+        `${name}: залитая форма отличается от контурной`,
+      ).not.toBe(definition.outlined);
+    }
+  });
+
+  it('Icon переключает навигационный глиф на залитую форму', () => {
+    for (const name of NAV_GLYPHS) {
+      const markup = render({ name, filled: true });
+
+      expect(markup, name).toContain(ICONS[name].filled as string);
+      expect(markup, name).not.toContain(ICONS[name].outlined);
+    }
+  });
+});
+
 describe('Icon', () => {
   it('рендерит svg с глифом Material Symbols', () => {
     const markup = render({ name: 'home' });

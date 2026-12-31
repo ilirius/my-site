@@ -1,1 +1,2 @@
-export { geist, geistMono } from "./geist";
+export { inter } from "./inter";
+export { geistMono } from "./geist";
