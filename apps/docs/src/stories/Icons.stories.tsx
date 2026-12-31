@@ -132,7 +132,7 @@ const SizesShowcase = () => (
 );
 
 const meta: Meta<typeof MaterialIconTable> = {
-  title: 'Docs/Icons',
+  title: 'Atoms/Icon',
   component: MaterialIconTable,
   tags: ['autodocs'],
 };

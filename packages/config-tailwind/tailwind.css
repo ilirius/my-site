@@ -1,16 +1,25 @@
 /**
- * Tailwind CSS v4 — дизайн-токены «Lumina Static».
+ * Tailwind CSS v4 — дизайн-токены «Kinetic Portfolio System».
  *
- * Источник: Google Stitch, проект 8294668701324244131
- * («Premium Developer Portfolio Starter» / «Lumina Static»).
- * Данные токенов: .stitch/latest_layout.json.
+ * Источник значений: Google Stitch, проект 9363334568144899938 (v2 screens),
+ * отчёт `.stitch/extracted/report-home.md` и
+ * `openspec/changes/adopt-kinetic-portfolio-layout/design.md` (§3–§5).
  *
- * Стратегия тем (вариант C, утверждено в Gate 1):
- * - `:root` — светлая тема: только нейтральный baseline
- *   (background / on-background / surface / on-surface).
- *   Остальные семантические токены для light-темы отложены.
- * - `.dark` — тёмная тема (по умолчанию): полная палитра
- *   primary / secondary / tertiary / neutral / error.
+ * Стратегия тем:
+ * - `@theme` — каноническая (тёмная) палитра и все шкалы; Tailwind v4
+ *   выводит каждый токен как CSS-переменную на `:root` внутри `@layer theme`,
+ *   а утилиты ссылаются на переменные (`p-card-padding` →
+ *   `padding: var(--spacing-card-padding)`).
+ * - `:root` вне слоёв (после `@theme`) — светлая палитра: переопределяет
+ *   переменные в runtime, не затрагивая вывод утилит. Правила вне слоёв
+ *   всегда сильнее `@layer theme`.
+ * - `.dark` вне слоёв — восстановление тёмных значений для того же набора.
+ * - inline-режим `@theme` НЕ используется: он удаляет CSS-переменную из вывода
+ *   и ломает переопределение светлой темы в runtime.
+ *
+ * Порядок блоков в файле фиксирован (design.md §3):
+ *   @import → @custom-variant → @theme → :root → .dark → @media → @layer base
+ *   → @layer components.
  */
 
 @import "tailwindcss";
@@ -19,98 +28,150 @@
  * Стратегия `dark:`-утилит: класс, а не media query.
  * Утилиты `dark:*` срабатывают при наличии класса `.dark`
  * (на `<html>` или любом предке) — синхронно с CSS-переменными
- * `:root` / `.dark` ниже. Класс `.dark` вешает декоратор Storybook
- * (apps/docs/.storybook/preview.tsx).
+ * `:root` / `.dark` ниже.
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* ============ Типографика (Geist) ============ */
-  /* Переменные `--font-geist-*` определяет шрифтовой quark `@repo/ui/quarks/fonts`
-     через `next/font/local` (класс на `<html>` в корневом layout приложения). */
-  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui,
+  /* ============ Семейства шрифтов ============ */
+  /* `--font-inter` определяет quark `@repo/ui/quarks/fonts` (next/font/local),
+     `--font-geist-mono` — существующий quark Geist Mono.
+     При отсутствии переменных стек деградирует до системного. */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui,
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace,
     SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --text-display: 64px;
-  --text-display--line-height: 1.1;
-  --text-display--font-weight: 800;
-  --text-display--letter-spacing: -0.04em;
+  /* ============ Типографическая шкала (mobile-first) ============ */
+  /* `text-<token>` задаёт size + line-height + weight + tracking, поэтому
+     пары вида `font-headline-md text-headline-md` из макета не нужны. */
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.04em;
+  --text-display-lg--font-weight: 800;
 
-  --text-headline-lg: 32px;
-  --text-headline-lg--line-height: 40px;
-  --text-headline-lg--font-weight: 700;
-  --text-headline-lg--letter-spacing: -0.02em;
+  --text-display-lg-mobile: 32px; /* md → 40px */
+  --text-display-lg-mobile--line-height: 1.2;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-display-lg-mobile--font-weight: 800;
 
-  --text-title-md: 20px;
-  --text-title-md--line-height: 28px;
-  --text-title-md--font-weight: 600;
+  --text-headline-md: 24px; /* md → 32px */
+  --text-headline-md--line-height: 1.3;
+  --text-headline-md--font-weight: 700;
 
-  --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
+  --text-body-lg: 16px; /* md → 18px */
+  --text-body-lg--line-height: 1.6;
   --text-body-lg--font-weight: 400;
 
-  --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
-  --text-body-md--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
 
   --text-label-caps: 12px;
-  --text-label-caps--line-height: 16px;
-  --text-label-caps--font-weight: 600;
+  --text-label-caps--line-height: 1;
   --text-label-caps--letter-spacing: 0.1em;
+  --text-label-caps--font-weight: 600;
+
+  /* Исправление дефекта макета: заменяет конфликтующую пару
+     `text-headline-md text-xl` (design.md §3.4, §12). */
+  --text-title-md: 20px;
+  --text-title-md--line-height: 1.3;
+  --text-title-md--font-weight: 700;
 
   /* ============ Скругления ============ */
-  --radius: 0.5rem;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  /* `rounded` (0.25rem) и `rounded-full` (9999px) — статические утилиты
+     Tailwind v4 и уже равны значениям спецификации. */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 
-  /* ============ Spacing (design tokens) ============ */
-  --spacing-sidebar: 320px;
+  /* ============ Шкала отступов ============ */
   --spacing-gutter: 24px;
-  --spacing-bento-gap: 16px;
-  --spacing-margin-mobile: 20px;
-  --spacing-margin-desktop: 64px;
+  --spacing-container-max: 1200px;
+  --spacing-section-gap: 120px;
+  --spacing-margin-mobile: 16px;
+  --spacing-card-padding: 24px; /* md → 32px (см. @media ниже) */
 
-  /* ============ Семантическая палитра (тёмная — по умолчанию) ============ */
+  /* ============ Тени свечения (исправление дефектов макета) ============ */
+  --shadow-glow-cyan: 0 0 30px var(--color-glow-cyan);
+  --shadow-glow-spotlight: 0 0 24px var(--color-glow-spotlight);
 
-  /* Neutral */
-  --color-background: #0b1326;
-  --color-on-background: #dae2fd;
-  --color-surface: #0b1326;
+  /* ============ Анимации ============ */
+  --animate-pulse-subtle: pulse-subtle 3s ease-in-out infinite;
+  --animate-ring-spin: ring-spin 20s linear infinite;
+
+  /* Пульсация меняет только opacity — активный пункт дока несёт `scale-110`. */
+  @keyframes pulse-subtle {
+    50% {
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes ring-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ============ Палитра Kinetic Portfolio System — 49 токенов ============ */
+  /* Тёмные значения (идентичны на mobile и desktop — ни один цветовой токен
+     не переопределяется внутри медиазапроса). */
+
+  /* Surface */
+  --color-background: #0b1325;
+  --color-surface: #0b1325;
+  --color-surface-dim: #0b1325;
   --color-surface-bright: #31394d;
-  --color-surface-container-lowest: #060e20;
+  --color-surface-variant: #2d3448;
+  --color-surface-tint: #7bd0ff;
+  --color-surface-container-lowest: #060e1f;
   --color-surface-container-low: #131b2e;
-  --color-surface-container: #171f33;
+  --color-surface-container: #181f32;
   --color-surface-container-high: #222a3d;
-  --color-surface-container-highest: #2d3449;
-  --color-surface-variant: #2d3449;
-  --color-surface-tint: #4ddcc6;
-  --color-on-surface: #dae2fd;
-  --color-on-surface-variant: #bbcac5;
-  --color-outline: #859490;
-  --color-outline-variant: #3c4946;
+  --color-surface-container-highest: #2d3448;
+
+  /* On-surface / inverse */
+  --color-on-surface: #dbe2fb;
+  --color-on-surface-variant: #bdc8d1;
+  --color-on-background: #dbe2fb;
+  --color-inverse-surface: #dbe2fb;
+  --color-inverse-on-surface: #283043;
+
+  /* Outline */
+  --color-outline: #87929a;
+  --color-outline-variant: #3e484f;
 
   /* Primary */
-  --color-primary: #b5fff0;
-  --color-on-primary: #003730;
-  --color-primary-container: #5eead4;
-  --color-on-primary-container: #00675b;
+  --color-primary: #8ed5ff;
+  --color-on-primary: #00354a;
+  --color-primary-container: #38bdf8;
+  --color-on-primary-container: #004965;
+  --color-primary-fixed: #c4e7ff;
+  --color-primary-fixed-dim: #7bd0ff;
+  --color-on-primary-fixed: #001e2c;
+  --color-on-primary-fixed-variant: #004c69;
+  --color-inverse-primary: #00668a;
 
   /* Secondary */
-  --color-secondary: #c3c0ff;
-  --color-on-secondary: #1d00a5;
-  --color-secondary-container: #3626ce;
-  --color-on-secondary-container: #b3b1ff;
+  --color-secondary: #bdc2ff;
+  --color-on-secondary: #131e8c;
+  --color-secondary-container: #2f3aa3;
+  --color-on-secondary-container: #a8afff;
+  --color-secondary-fixed: #e0e0ff;
+  --color-secondary-fixed-dim: #bdc2ff;
+  --color-on-secondary-fixed: #000767;
+  --color-on-secondary-fixed-variant: #2f3aa3;
 
   /* Tertiary */
-  --color-tertiary: #ffefd7;
-  --color-on-tertiary: #412d00;
-  --color-tertiary-container: #ffcd6c;
-  --color-on-tertiary-container: #775600;
+  --color-tertiary: #ffc177;
+  --color-on-tertiary: #472a00;
+  --color-tertiary-container: #e1a65e;
+  --color-on-tertiary-container: #623c00;
+  --color-tertiary-fixed: #ffddb8;
+  --color-tertiary-fixed-dim: #f8bb71;
+  --color-on-tertiary-fixed: #2b1700;
+  --color-on-tertiary-fixed-variant: #653e00;
 
   /* Error */
   --color-error: #ffb4ab;
@@ -118,23 +179,355 @@
   --color-error-container: #93000a;
   --color-on-error-container: #ffdad6;
 
-  /* Accent (брендовые акценты) */
-  --color-accent: #5eead4;
-  --color-accent-cyan: #00f0ff;
+  /* Glow (полупрозрачные токены свечения) */
+  --color-glow-cyan: rgba(142, 213, 255, 0.15);
+  --color-glow-spotlight: rgba(142, 213, 255, 0.03);
 }
 
-/* ============ Светлая тема (нейтральный baseline, вариант C) ============ */
+/*
+ * ============ Светлая тема (derived, contrast ≥ 4.5:1 для текста) ============
+ * Блок вне слоёв: переопределяет переменные `@layer theme` в runtime.
+ * `*-fixed*` токены theme-invariant (конвенция Material) — не переопределяются.
+ * `--color-white` инвертируется, чтобы `border-white/10`, `bg-white/5`,
+ * `bg-white/20` работали как hairline-оверлеи в обеих темах (design.md §4.2).
+ */
 :root {
-  --color-background: #f8fafc;
-  --color-on-background: #0f172a;
-  --color-surface: #f8fafc;
-  --color-on-surface: #0f172a;
+  color-scheme: light;
+
+  /* Surface */
+  --color-background: #f6f8ff;
+  --color-surface: #f6f8ff;
+  --color-surface-dim: #eef1fa;
+  --color-surface-bright: #ffffff;
+  --color-surface-variant: #e4e9f7;
+  --color-surface-tint: #00668a;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff2fb;
+  --color-surface-container: #eaeef9;
+  --color-surface-container-high: #e2e7f5;
+  --color-surface-container-highest: #dae0f0;
+
+  /* On-surface / inverse */
+  --color-on-surface: #0b1325;
+  --color-on-surface-variant: #45505c;
+  --color-on-background: #0b1325;
+  --color-inverse-surface: #131b2e;
+  --color-inverse-on-surface: #dbe2fb;
+
+  /* Outline */
+  --color-outline: #5b6675;
+  --color-outline-variant: #c2cbe0;
+
+  /* Primary */
+  --color-primary: #00668a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #c4e7ff;
+  --color-on-primary-container: #004965;
+  --color-inverse-primary: #8ed5ff;
+
+  /* Secondary */
+  --color-secondary: #3f47c9;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dfe1ff;
+  --color-on-secondary-container: #131e8c;
+
+  /* Tertiary */
+  --color-tertiary: #8a5000;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffddb8;
+  --color-on-tertiary-container: #472a00;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
+
+  /* Glow */
+  --color-glow-cyan: rgba(0, 102, 138, 0.15);
+  --color-glow-spotlight: rgba(0, 102, 138, 0.05);
+
+  /* Инверсия white-оверлеев: white/10 → navy 10% hairline */
+  --color-white: #0b1325;
+
+  /* Переменные слоя эффектов (светлые значения) */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(11, 19, 37, 0.08);
+  --glass-border-hover: rgba(0, 102, 138, 0.35);
+  --spotlight-color: rgba(0, 102, 138, 0.08);
+  --cursor-glow-color: rgba(0, 102, 138, 0.1);
 }
 
-/* ============ Тёмная тема (полная палитра — по умолчанию) ============ */
+/*
+ * ============ Тёмная тема (восстановление значений `@theme`) ============
+ */
 .dark {
-  --color-background: #0b1326;
-  --color-on-background: #dae2fd;
-  --color-surface: #0b1326;
-  --color-on-surface: #dae2fd;
+  color-scheme: dark;
+
+  /* Surface */
+  --color-background: #0b1325;
+  --color-surface: #0b1325;
+  --color-surface-dim: #0b1325;
+  --color-surface-bright: #31394d;
+  --color-surface-variant: #2d3448;
+  --color-surface-tint: #7bd0ff;
+  --color-surface-container-lowest: #060e1f;
+  --color-surface-container-low: #131b2e;
+  --color-surface-container: #181f32;
+  --color-surface-container-high: #222a3d;
+  --color-surface-container-highest: #2d3448;
+
+  /* On-surface / inverse */
+  --color-on-surface: #dbe2fb;
+  --color-on-surface-variant: #bdc8d1;
+  --color-on-background: #dbe2fb;
+  --color-inverse-surface: #dbe2fb;
+  --color-inverse-on-surface: #283043;
+
+  /* Outline */
+  --color-outline: #87929a;
+  --color-outline-variant: #3e484f;
+
+  /* Primary */
+  --color-primary: #8ed5ff;
+  --color-on-primary: #00354a;
+  --color-primary-container: #38bdf8;
+  --color-on-primary-container: #004965;
+  --color-inverse-primary: #00668a;
+
+  /* Secondary */
+  --color-secondary: #bdc2ff;
+  --color-on-secondary: #131e8c;
+  --color-secondary-container: #2f3aa3;
+  --color-on-secondary-container: #a8afff;
+
+  /* Tertiary */
+  --color-tertiary: #ffc177;
+  --color-on-tertiary: #472a00;
+  --color-tertiary-container: #e1a65e;
+  --color-on-tertiary-container: #623c00;
+
+  /* Error */
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  /* Glow */
+  --color-glow-cyan: rgba(142, 213, 255, 0.15);
+  --color-glow-spotlight: rgba(142, 213, 255, 0.03);
+
+  --color-white: #ffffff;
+
+  /* Переменные слоя эффектов (тёмные значения) */
+  --glass-bg: rgba(11, 19, 37, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-border-hover: rgba(142, 213, 255, 0.3);
+  --spotlight-color: rgba(142, 213, 255, 0.06);
+  --cursor-glow-color: rgba(142, 213, 255, 0.08);
+}
+
+/*
+ * ============ Адаптивные переопределения токенов (md = 48rem / 768px) ============
+ * Позволяют использовать одно имя утилиты (`p-card-padding`, `text-headline-md`)
+ * без `md:`-вариантов в компонентах.
+ */
+@media (min-width: 48rem) {
+  :root {
+    --spacing-card-padding: 32px;
+    --text-display-lg-mobile: 40px;
+    --text-headline-md: 32px;
+    --text-body-lg: 18px;
+  }
+}
+
+/* ============ База ============ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Обязательно для слоёв с отрицательным z-index (`.bg-glow`, `.cursor-glow`). */
+  body {
+    position: relative;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .scroll-collapse-card {
+      animation: none;
+    }
+
+    .spotlight-card::before {
+      transition: none;
+    }
+  }
+}
+
+/*
+ * ============ Слой эффектов ============
+ * Всё в `@layer components`, чтобы утилиты Tailwind (`bg-surface-container-lowest`,
+ * `border-primary/20`, …) могли перекрывать эффекты: правило вне слоёв победило бы
+ * `@layer utilities` и молча убило бы override на выделенных карточках проектов.
+ */
+@layer components {
+  /* --- Стеклянная панель --- */
+  .glass-panel {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glow-border {
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.3s ease;
+  }
+
+  .glass-panel:hover,
+  .glow-border:hover {
+    border-color: var(--glass-border-hover);
+    transition: border-color 0.3s ease;
+  }
+
+  /* --- Spotlight-карточка --- */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      var(--spotlight-color),
+      transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .content-relative {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* --- Фоновое свечение за курсором --- */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    /* По умолчанию (mobile) — статичный центр вьюпорта. */
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--color-glow-spotlight) 0%,
+      transparent 50%
+    );
+  }
+
+  @media (min-width: 48rem) {
+    .bg-glow {
+      background: radial-gradient(
+        circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+        var(--color-glow-spotlight) 0%,
+        transparent 50%
+      );
+    }
+  }
+
+  .cursor-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      var(--cursor-glow-color) 0%,
+      transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+    transition:
+      left 0.1s ease-out,
+      top 0.1s ease-out;
+  }
+
+  /* --- Точка на вертикальной линии опыта --- */
+  .timeline-dot {
+    transition: all 0.3s ease;
+  }
+
+  .timeline-dot.active {
+    background-color: var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary);
+    transform: scale(1.5);
+  }
+
+  /* --- Шторка настроек и подложка --- */
+  .bottom-sheet {
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .bottom-sheet.open {
+    transform: translateY(0);
+  }
+
+  .backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* --- Сворачивание карточки при скролле (только при поддержке view timeline) --- */
+  @supports (animation-timeline: view()) {
+    .scroll-collapse-card {
+      animation: collapse-card linear both;
+      animation-timeline: view();
+      animation-range: exit-crossing 0% exit-crossing 100%;
+      transform-origin: top center;
+    }
+
+    @keyframes collapse-card {
+      to {
+        transform: scale(0.9) translateY(-50px);
+        opacity: 0;
+      }
+    }
+  }
+
+  /*
+   * Страховка порядка слоёв: правила из `@layer base` проигрывают `@layer components`
+   * независимо от специфичности, поэтому отключение анимации сворачивания и
+   * transition spotlight для `prefers-reduced-motion` продублировано здесь.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-collapse-card {
+      animation: none;
+    }
+
+    .spotlight-card::before {
+      transition: none;
+    }
+  }
 }

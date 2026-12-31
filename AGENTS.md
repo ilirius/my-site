@@ -32,6 +32,9 @@ All agents share a single source of truth for local skills located in `.agents/s
   - `.agents/skills/openspec-sync-specs/SKILL.md`
   - `.agents/skills/openspec-apply-change/SKILL.md`
   - `.agents/skills/openspec-archive-change/SKILL.md`
+  - **OpenSpec interface = CLI only:** query and mutate specs through `npx openspec … --json` and parse the JSON with `node -e`/`jq` — `openspec list --specs --json`, `openspec show <spec> --json --requirements`, `openspec show <change> --deltas-only --json`, `openspec show <change> --diff`, `openspec status --change <name> --all`, `openspec instructions <artifact> --change <name> --json`, `openspec validate <name> --strict`. Never loop `for f in openspec/specs/*/spec.md; do grep/awk`; raw `grep` over `openspec/**` is allowed only for stale-text leftovers (e.g. `Lumina`, `#experience`). `openspec status <name>` is invalid — use `--change`/`--all`.
+  - **Skill loading is mandatory before mutations:** read the matching `.agents/skills/openspec-*/SKILL.md` before `new change`, `sync`, `archive`, or `validate`, and follow its commands.
+  - **Subagents have no `bash` tool:** never instruct `architect` or `coder` to run `openspec`; the Main Router passes the needed `openspec show … --json` excerpt in the spawn prompt.
 - **`packages/ui` (Atomic & Tailwind):**
   - `.agents/skills/atomic-design-quarks/SKILL.md`
   - `.agents/skills/atomic-design-integration/SKILL.md`

@@ -191,7 +191,7 @@ const Palette = () => (
 );
 
 const meta: Meta<typeof Palette> = {
-  title: 'Docs/Colors',
+  title: 'Quarks/Colors',
   component: Palette,
   tags: ['autodocs'],
 };
