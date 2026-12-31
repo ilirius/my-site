@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { geist, geistMono } from "@repo/ui/quarks/fonts";
+import { inter, geistMono } from "@repo/ui/quarks/fonts";
 import { WebVitals } from "@/src/features/web-vitals";
 import "@/src/styles/globals.css";
 
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="ru" className={`${inter.variable} ${geistMono.variable}`}>
       <body>
         <WebVitals />
         {children}
