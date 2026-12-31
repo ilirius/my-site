@@ -7,5 +7,11 @@
     "observeAfterTokens": 20000,
     "compactAfterTokens": 50000,
     "thinking": "medium"
+  },
+  "subagents": {
+    "defaultModel": "~deepseek/deepseek-v4-flash-latest",
+    "defaultProvider": "routerai",
+    "defaultThinking": "medium",
+    "maxThinking": "xhigh"
   }
 }

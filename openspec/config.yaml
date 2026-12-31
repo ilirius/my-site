@@ -4,15 +4,15 @@ schema: spec-driven
 # This is shown to AI when creating artifacts.
 # Add your tech stack, conventions, style guides, domain knowledge, etc.
 context: |
-  **Pixel & Code** — персональный сайт-портфолио Front-End разработчика Ивана Гаврилова.
+  **Pixel & Code** — персональный сайт-портфолио инженера-архитектора Ивана Гаврилова.
 
   ## Технический стек
   - Монорепо: Turborepo + pnpm workspaces
-  - Приложение портфолио: Next.js 16 (SSG как SPA, одна страница с якорными секциями: Hero, About, Experience, Projects, Tech Stack, Contact)
+  - Приложение портфолио: Next.js 16 (SSG: главная `/` с секциями Hero, «Краткое резюме» (#about), «Опыт & Проекты» (#timeline-section), футер + маршрут `/projects/[slug]`)
   - Документация компонентов: Storybook в apps/docs (с @storybook/nextjs-vite)
   - Язык: TypeScript 5 (strict: true)
   - UI: React 19
-  - Стили: Tailwind CSS v4 + токены Lumina Static (packages/config-tailwind)
+  - Стили: Tailwind CSS v4 + токены Kinetic Portfolio System (packages/config-tailwind)
   - Локализация: только русский язык (поддержка RU/EN удалена)
   - Линтинг: ESLint 9, Prettier, cspell
   - Пакетный менеджер: pnpm 11
@@ -33,12 +33,13 @@ context: |
   - Хостинг: GitHub Pages (результат сборки в apps/web/out/)
 
   ## Дизайн-референс
-  - Макет: «Инженерное портфолио v2 — Мобильная адаптация» (Google Stitch)
-  - Дизайн-система: «Lumina Static» (цвета, шрифты, скругления — строго из неё)
+  - Макет: «New of Premium Developer Portfolio Starter» (Google Stitch, проект 9363334568144899938, экраны v2)
+  - Дизайн-система: «Kinetic Portfolio System» (цвета, шрифты, скругления — строго из неё; источник истины — inline tailwind.config экранов v2)
+  - Шрифты: Inter (самохостинг, роль sans) + Geist Mono (роль mono)
 
   ## Роутинг
-  - Next.js App Router. Единственный маршрут: / (app/page.tsx)
-  - Секции: Hero, #about, #experience, #projects, #tech-stack, #contact
+  - Next.js App Router. Маршруты: / (app/page.tsx) и /projects/[slug] (app/projects/[slug]/page.tsx)
+  - Секции главной: Hero, #about («Краткое резюме»), #timeline-section («Опыт & Проекты»), футер
   - Якорная навигация с плавным скроллом (scroll-behavior: smooth, History API)
   - 404: кастомная страница not-found
 
@@ -46,21 +47,20 @@ context: |
   - Сайт разрабатывается исключительно на русском языке (локализация RU/EN удалена)
 
   ## Темы
-  - Три режима: Dark (по умолчанию), Light, System — соответствует манифесту Stitch "Lumina Static"
+  - Три режима: Dark (по умолчанию), Light (производная палитра), System — соответствует дизайн-системе Stitch "Kinetic Portfolio System"
   - Переключение через CSS-класс .dark на html
   - CSS-селекторы: .dark + color-scheme: dark/light
   - Резолв System через prefers-color-scheme
-  - UI: сегментный переключатель (Light/Dark/System) в шторке настроек
+  - UI: список из трёх строк (Темная/Светлая/Системная) в шторке настроек
 
   ## План миграции (src/ → apps/web/)
-  1. Создать каркас SPA с секциями-заглушками и якорной навигацией
+  1. Создать каркас: главная с секциями-заглушками и маршрут /projects/[slug]
   2. Hero
-  3. About
-  4. Experience
-  5. Projects
-  6. Tech Stack
-  7. Contact
-  + Перенос стилей на Tailwind CSS v4 (токены Lumina Static)
+  3. Краткое резюме (#about)
+  4. Опыт & Проекты (#timeline-section)
+  5. Футер
+  6. Детальная страница проекта
+  + Перенос стилей на Tailwind CSS v4 (токены Kinetic Portfolio System)
   + Исключить CRA-артефакты (setupTests.ts, reportWebVitals, public/index.html)
   - После завершения: src/ удаляется
 
