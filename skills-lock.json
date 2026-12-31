@@ -1,83 +1,82 @@
 {
-  "version": 1,
   "skills": {
     "atomic-design-integration": {
-      "source": "thebushidocollective/han",
-      "sourceType": "github",
+      "commit": "a4df6472611513893a602e5cfe48a75a0a43f75f",
+      "computedHash": "0a0ff8ffbe625a3e9ecd2498c8249209a170d1d5024fad3228e2176751f5d182",
       "skillPath": "plugins/patterns/atomic-design/skills/atomic-design-integration/SKILL.md",
-      "computedHash": "c612fd1ffaddab909f5da5dbcd87a408948ad225ad840222c10aa5d49f46f0e1"
+      "source": "thebushidocollective/han",
+      "sourceType": "github"
     },
     "atomic-design-quarks": {
-      "source": "thebushidocollective/han",
-      "sourceType": "github",
+      "commit": "a4df6472611513893a602e5cfe48a75a0a43f75f",
+      "computedHash": "de6fa1799c4dd8886f7dd4448f2b57e1638828c8f8129d0da04fcb88edf96c47",
       "skillPath": "plugins/patterns/atomic-design/skills/atomic-design-quarks/SKILL.md",
-      "computedHash": "df3c912650c2ac03cf9aeedbe2a118ad2e65175245aed14a174c21afd8d964e2"
+      "source": "thebushidocollective/han",
+      "sourceType": "github"
     },
     "feature-sliced-design": {
-      "source": "feature-sliced/skills",
-      "sourceType": "github",
+      "commit": "1907d6c538d36724c3b36489660b561ba2e2e2bb",
+      "computedHash": "2b09d54af4965808e2c6304ce27575a30993f8d8578252e3ec0e49057cece1ba",
       "skillPath": "feature-sliced-design/SKILL.md",
-      "computedHash": "775a8ee42f32b12d33478eaf2416c0c1c394fac61b98805c6cf0f228cc2c9b34"
+      "source": "feature-sliced/skills",
+      "sourceType": "github"
     },
-    "next-dev-loop": {
-      "source": "vercel-labs/next.js",
-      "sourceType": "github",
-      "skillPath": "skills/next-dev-loop/SKILL.md",
-      "computedHash": "fcfd05ce87d9edafda2e454f3f998bc45cb96fa2a3b695a4c3c144a9a13e7c39"
+    "openspec-sync-specs": {
+      "commit": "7c853de78c51fc31a2728296f38eae754b9798d5",
+      "computedHash": "dc816b407b01290d46536ebbb34931258185affb25085504e4a2284909345d61",
+      "skillPath": "skills/openspec-sync-specs/SKILL.md",
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github"
     },
-    "pnpm": {
-      "source": "antfu/skills",
-      "sourceType": "github",
-      "skillPath": "skills/pnpm/SKILL.md",
-      "computedHash": "2ec08c851c6f901d4ed72c21b826416ed074a487db65662b36249418afd728bf"
+    "openspec-update-change": {
+      "commit": "7c853de78c51fc31a2728296f38eae754b9798d5",
+      "computedHash": "ef865bcd19f8edc4d1c0819e30c248a5fb71dbdcf88e3a843f9a69c5464ba1c2",
+      "skillPath": "skills/openspec-update-change/SKILL.md",
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github"
     },
     "storybook": {
-      "source": "dalestudy/skills",
-      "sourceType": "github",
+      "commit": "ab6b524b1befcfb67497affc7d99e4f3d69f0eb0",
+      "computedHash": "071b4f777e84db685d376219a4b60ed118a24d9811307f24621ba68a1bb0d858",
       "skillPath": "skills/storybook/SKILL.md",
-      "computedHash": "cd915223b409a385fd9a41965b2835c2244d256801fe3d401764fd21f75c8e31"
+      "source": "dalestudy/skills",
+      "sourceType": "github"
     },
     "storybook-args-controls": {
-      "source": "thebushidocollective/han",
-      "sourceType": "github",
+      "commit": "a4df6472611513893a602e5cfe48a75a0a43f75f",
+      "computedHash": "ed8b017b6ceae3d92eb45a49e79718c68feb10525144eee9590eef762678ce15",
       "skillPath": "plugins/tools/storybook/skills/storybook-args-controls/SKILL.md",
-      "computedHash": "36c18845e10b4c9d0dacf21986634674e57043a6c15958a8218ef3535a0f94c3"
-    },
-    "storybook-testing": {
-      "source": "yonatangross/orchestkit",
-      "sourceType": "github",
-      "skillPath": "plugins/ork/skills/storybook-testing/SKILL.md",
-      "computedHash": "38cc2d8aa51ec45e9ffc5d976a1280806c9577ddb5f40674ac937dd87e16b918"
+      "source": "thebushidocollective/han",
+      "sourceType": "github"
     },
     "tailwind-css-patterns": {
-      "source": "giuseppe-trisciuoglio/developer-kit",
-      "sourceType": "github",
+      "commit": "fe73fb33a09ee6562eeec7415a3f9a3bcf795177",
+      "computedHash": "9f84955f461d236a7ec7adf52934ce8389406f2d28e63b7e25bd2d134d5e50d2",
       "skillPath": "plugins/developer-kit-typescript/skills/tailwind-css-patterns/SKILL.md",
-      "computedHash": "6092620c3af955a46ea2b94ca8a40197ac8392e6bbdc8c7515659328b186c770"
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "github"
     },
     "tdd-red-green-refactor": {
-      "source": "google-labs-code/design.md",
-      "sourceType": "github",
+      "commit": "326ec860e51fce0241ce4d750df0fe880a374759",
+      "computedHash": "08c2619f77d8c2ec1dd11bca9c3a00c7e187cb0d0fdcc686b3211647eecb68ce",
       "skillPath": ".agents/skills/tdd/SKILL.md",
-      "computedHash": "aa567771e6963cb2b34115db22a3f6417f0c910d76d0e7d695b544f502d936f1"
+      "source": "google-labs-code/design.md",
+      "sourceType": "github"
     },
     "vercel-composition-patterns": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
       "skillPath": "skills/composition-patterns/SKILL.md",
-      "computedHash": "575757e3e25761c8c562d6e395d29f0b76c98b1273c0bd72d88e6ab1bc9c7d42"
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
-    },
-    "writing-guidelines": {
       "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/writing-guidelines/SKILL.md",
-      "computedHash": "25aa3a33a97bddbcb1847ce4a6169106ec25e5b19b15b99c66e75ab383866ef2"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
