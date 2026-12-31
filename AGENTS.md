@@ -62,6 +62,13 @@ Both indexes auto-update: codegraph via the MCP server watcher (`codegraph serve
 - **Manual refresh:** `codegraph sync -q .` and `knowledge_update` (watchers normally cover this); `node scripts/bench-code-intel.mjs` re-runs the retrieval benchmark (`scripts/reports/code-intel-bench.md`).
 - **After a pi-knowledge upgrade:** re-run `scripts/patch-pi-knowledge.sh` (q8 embedding dtype patch is lost on update) and re-index the KB.
 
+### Git & GitHub Routing (GitHub MCP vs local git)
+GitHub MCP is configured (`github` server in `~/.pi/agent/mcp.json`, token `GITHUB_MCP_PAT`) and authenticated for `ilirius/my-site` — verified: `mcp__github__list_branches` and `mcp__github__get_commit` return the real remote state (e.g. pushed `ai/code-intel-routing-fix` = `b284dba`).
+- **Remote GitHub operations → `mcp__github__*` tools, never `gh` CLI / `curl` / raw API:** reads — `list_branches`, `list_commits`, `get_commit`, `get_file_contents`, `list_pull_requests`, `pull_request_read` (`method: get | get_diff | get_files | get_reviews | get_comments | get_check_runs | get_status | get_commits`), `search_commits`, `search_issues`; writes — `create_branch`, `push_files`, `create_or_update_file`, `delete_file`, `create_pull_request`, `merge_pull_request`, `update_pull_request_branch`, `issue_write`, `pull_request_review_write`.
+- **Local git operations stay in `bash git …`** (`status`, `diff`, `add`, `commit`, `checkout -b`, `log`, `push`, `rev-parse`): there is NO local git MCP server in `mcp.json` — GitHub MCP talks to the GitHub API and does not see the working tree. Candidate `@cyanheads/git-mcp-server` (30 `git_*` tools, stdio via `npx`, requires `git_set_working_dir` first) works but is not wired; adding it to `~/.pi/agent/mcp.json` requires explicit user approval.
+- **Sync invariant — do not mix:** `mcp__github__push_files` / `create_or_update_file` create a commit server-side on the remote branch and do NOT touch the local checkout. Use them only for remote-only edits or when the local working tree is clean; for local edits you already made, commit and push with `bash git add/commit/push` so local and remote SHAs stay identical.
+- **Verify a push via MCP:** after `git push`, call `mcp__github__get_commit` (or `list_branches`) and compare SHA with `git rev-parse HEAD`.
+
 ## Section 4: Gate 1 Parameters & Compact Task Spec
 - **Gate 1 Action (Вариант ДА):** «ИИ автоматически создаст ветку и запустит pnpm-сборку через исполнителей».
 - **Gate 1 Criticism Example (Вариант НЕТ):** «Нет, перенеси этот компонент из Молекул в Атомы».
