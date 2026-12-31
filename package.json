@@ -12,7 +12,8 @@
     "website:build": "turbo run build --filter=web",
     "website:dev": "turbo run dev --filter=web",
     "docs:build": "turbo run build --filter=docs",
-    "docs:dev": "turbo run dev --filter=docs"
+    "docs:dev": "turbo run dev --filter=docs",
+    "bench:code-intel": "node scripts/bench-code-intel.mjs"
   },
   "browserslist": {
     "production": [

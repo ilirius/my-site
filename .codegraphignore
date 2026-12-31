@@ -1,0 +1,34 @@
+# Зависимости и менеджеры пакетов
+node_modules/
+.pnpm-store/
+.yarn/
+target/
+
+# Сборки, кэши и артефакты
+dist/
+build/
+.next/
+.nuxt/
+.vite/
+.turbo/
+out/
+coverage/
+
+# Сгенерированный код и типы (особенно важно для TS/GraphQL/OpenAPI)
+**/*.generated.*
+**/*.d.ts
+**/__generated__/
+src/types/supabase.ts
+
+# Лок-файлы и минифицированные ассеты
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+Cargo.lock
+**/*.min.js
+**/*.min.css
+**/*.map
+
+# Тестовые фикстуры и моки с большими JSON
+**/fixtures/**
+**/__mocks__/**

@@ -1,11 +1,12 @@
 # AGENTS.md: Monorepo Coding Standards & Gate Manifests
 
-This file defines production coding standards, directory scopes, and OpenSpec task formats for the `pnpm` + Turborepo monorepo.
+This file defines production coding standards, directory scopes, dynamic skill routing, and Gate parameters for the `pnpm` + Turborepo monorepo.
 
-## Section 1: Universal Agent Scopes
-- **Main Router:** `openspec/`, `.agents/memory/memory.md` (orchestration & spec design only; no app code)
-- **`architect` (Read-Only):** Explores codebase and writes `openspec/changes/<feature>/design.md` and `tasks.md`
-- **`coder` (Execution):** Implements tasks strictly within assigned directory scopes (`packages/ui`, `apps/web`, `apps/docs`)
+## Section 1: Agent & Subagent Directory Scopes (`.pi/agents/`)
+- **Main Router:** `openspec/`, `.agents/memory/memory.md` (orchestration & OpenSpec lifecycle)
+- `stitch-extractor`: `.stitch/latest_layout.json`
+- `architect` (`read-only` for application code, `xhigh` reasoning, `inheritProjectContext: true`): `openspec/changes/<feature>/` (reads entire `cwd`, writes only `design.md` and `tasks.md` via its `write` tool)
+- `coder` (`Flash`): `packages/ui`, `apps/web`, `apps/docs` (strictly restricted to the scope passed at spawn)
 
 ## Section 2: Architectural Layer Rules
 1. **`packages/ui` (Atomic Design):**
@@ -20,26 +21,58 @@ This file defines production coding standards, directory scopes, and OpenSpec ta
 3. **`apps/docs` (Storybook & TDD):**
    - Every UI component must have a corresponding `*.stories.tsx` file.
    - Storybook `args` and mock data must mirror `OpenSpec` examples.
-   - Every component with interactive states must have 100% interaction test coverage
-     (`@storybook/test` + Vitest/Playwright runner).
+   - 100% interaction test coverage (`@storybook/test` + Vitest/Playwright runner) is mandatory.
 
-## Section 3: Gate 1 Parameters & Native OpenSpec Task Format
+## Section 3: Dynamic Skill Routing (On-Demand Loading)
+All agents share a single source of truth for local skills located in `.agents/skills/<skill-name>/SKILL.md` (symlinked in `.pi/skills/`). Before planning or modifying files in a target directory, read ONLY the matching `SKILL.md` files on demand:
+- **Main Router (`openspec/`):**
+  - `.agents/skills/openspec-explore/SKILL.md`
+  - `.agents/skills/openspec-propose/SKILL.md`
+  - `.agents/skills/openspec-update-change/SKILL.md`
+  - `.agents/skills/openspec-sync-specs/SKILL.md`
+  - `.agents/skills/openspec-apply-change/SKILL.md`
+  - `.agents/skills/openspec-archive-change/SKILL.md`
+- **`packages/ui` (Atomic & Tailwind):**
+  - `.agents/skills/atomic-design-quarks/SKILL.md`
+  - `.agents/skills/atomic-design-integration/SKILL.md`
+  - `.agents/skills/tailwind-css-patterns/SKILL.md`
+  - `.agents/skills/vercel-composition-patterns/SKILL.md`
+- **`apps/web` (FSD & React):**
+  - `.agents/skills/feature-sliced-design/SKILL.md`
+  - `.agents/skills/vercel-react-best-practices/SKILL.md`
+  - `.agents/skills/vercel-composition-patterns/SKILL.md`
+- **`apps/docs` (Storybook & TDD):**
+  - `.agents/skills/storybook/SKILL.md`
+  - `.agents/skills/storybook-args-controls/SKILL.md`
+  - `.agents/skills/tdd-red-green-refactor/SKILL.md`
+
+### Code Intelligence & Knowledge Routing (codegraph + pi-knowledge)
+Both indexes auto-update: codegraph via the MCP server watcher (`codegraph serve --mcp`, started per Pi session) plus `.githooks/{post-commit,post-merge,post-checkout}` -> `codegraph sync` (enabled with `git config core.hooksPath .githooks`); pi-knowledge via its daemon file watcher (`PI_KNOWLEDGE_WATCH=true` in `~/.config/environment.d/pi-knowledge.conf`).
+- **Code structure / symbols / call paths / "where is X used":** call `codegraph_explore` first. It returns verbatim on-disk source grouped by file + call flow in one call — do not re-`Read` files it already returned. Its index covers code/config only, NOT `openspec/`, `*.md` specs, or CSS design tokens.
+- **Semantic / design / spec questions** (OpenSpec requirements, architecture rules, conventions, "how should X work"): call `knowledge_search` (`knowledge_symbol_search` for exact identifiers first; `kb_id: pixel-and-code`).
+- **Fallback:** `grep`/`find`/`read` for exact strings, excluded paths (`openspec/`, `*.md`), or when an index is stale (`codegraph status`, `knowledge_status`).
+- **Manual refresh:** `codegraph sync -q .` and `knowledge_update` (watchers normally cover this); `node scripts/bench-code-intel.mjs` re-runs the retrieval benchmark (`scripts/reports/code-intel-bench.md`).
+- **After a pi-knowledge upgrade:** re-run `scripts/patch-pi-knowledge.sh` (q8 embedding dtype patch is lost on update) and re-index the KB.
+
+## Section 4: Gate 1 Parameters & Compact Task Spec
 - **Gate 1 Action (Вариант ДА):** «ИИ автоматически создаст ветку и запустит pnpm-сборку через исполнителей».
 - **Gate 1 Criticism Example (Вариант НЕТ):** «Нет, перенеси этот компонент из Молекул в Атомы».
 - **CLI Verification Commands (Step 8):** `pnpm run lint`, `pnpm -r test`, and `pnpm build`.
 
-`architect` must write `openspec/changes/<feature>/tasks.md` strictly in English using a compact, token-efficient checklist (no decorative tables or filler prose):
+The `architect` subagent must generate `openspec/changes/<feature>/tasks.md` strictly in English using this token-efficient format (grouped by `## Scope:` for clean subagent slicing):
 
 ```markdown
 # Tasks: [Feature Name]
-- **Contract Status:** [GREEN / YELLOW / CRITICAL] | **Schemas:** `[e.g., UserProfileState, authEvents]`
+- **Contract Status:** [GREEN | YELLOW (needs schema update)]
+- **OpenSpec Schemas:** `[e.g., UserProfileState, authEvents]`
+- **Execution Mode:** [SINGLE (<=4 tasks) | HYBRID (new UI + web/docs) | PARALLEL (>4 independent tasks)]
 
-## Scope: `packages/ui` (Atomic Design)
-- [ ] **Atoms:** `packages/ui/src/components/Badge/Badge.tsx` — stateless component using Tailwind tokens only.
+## Scope: packages/ui
+- [ ] Create `src/components/Badge/Badge.tsx` (Atom, stateless, Tailwind tokens only)
 
-## Scope: `apps/web` (FSD)
-- [ ] **Features:** `apps/web/src/features/auth-by-email/ui/LoginForm.tsx` — form bound to `AuthSchema` state.
+## Scope: apps/web
+- [ ] Create `src/features/auth-by-email/ui/LoginForm.tsx` (FSD features layer, bound to `authEvents`)
 
-## Scope: `apps/docs` (Storybook & QA)
-- [ ] **Storybook:** `apps/docs/stories/Badge.stories.tsx` — states: `Default`, `Loading`, `Error`; interaction tests for hover/focus (`@storybook/test`).
+## Scope: apps/docs
+- [ ] Create `stories/Badge.stories.tsx` (States: Default, Loading, Error + `@storybook/test` interaction checks)
 ```
