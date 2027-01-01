@@ -38,6 +38,8 @@
 - **[2026-12-31] Git & GitHub MCP Split:** remote GitHub ops (branches, commits, files, PRs, issues, reviews) go through `mcp__github__*` (server `github` in `~/.pi/agent/mcp.json`, repo `ilirius/my-site`, verified with `list_branches`/`get_commit`); local git ops stay in `bash git …` because no local git MCP server is configured. `push_files`/`create_or_update_file` commit server-side via API and ignore the local checkout — never use them to save local edits; verify a push with `mcp__github__get_commit` == `git rev-parse HEAD`.
 - **[2026-12-31] Retrieval Benchmark:** `node scripts/bench-code-intel.mjs` (or `pnpm bench:code-intel`) compares `codegraph explore` vs `pi-knowledge knowledge_search` vs `rg -l` over 8 ground-truth queries and writes `scripts/reports/code-intel-bench.{md,json}`.
 
+- **[2026-12-31] Storybook 11 (`apps/docs`):** interaction helpers (`expect`, `fireEvent`, `within`, `fn`, `userEvent`) are imported from `storybook/test` — the standalone `@storybook/test` package is NOT installed. Stories mirror the existing convention: Russian JSDoc stating the OpenSpec contract, `tags: ['autodocs']`, `Stage` wrapper (`min-h-screen bg-background p-8 text-on-background`), `satisfies` option arrays typed from `@repo/ui` exports, `Controlled*` wrapper + `key={args.value}` to keep Controls driving stateful stories. `pnpm --filter docs build` runs in ~7s (Vite >500 kB chunk warning only); `pnpm --filter docs lint` prints an unrelated browserslist-age notice.
+
 - **[YYYY-MM-DD] Monorepo Setup:** `pnpm` + Turborepo workspace (`packages/ui`, `apps/web`,
   `apps/docs`), Google Stitch layouts exported to `.stitch/latest_layout.json`.
 - **[2026-07-14] Subagent Config:** Project agents live in `.pi/agents/*.md`. Under provider `routerai`
