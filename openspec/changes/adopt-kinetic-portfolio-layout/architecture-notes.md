@@ -1,82 +1,82 @@
-# Architecture Notes & Deferred Items — adopt-kinetic-portfolio-layout
+# Архитектурные заметки и отложенные пункты — adopt-kinetic-portfolio-layout
 
-Free-form working notes (not an OpenSpec artifact, not validated). Purpose: park architectural observations
-discovered during implementation so they are not lost. Revisit before archiving the change or during the
-next refactoring pass.
+Свободный рабочий файл (НЕ артефакт OpenSpec, не валидируется). Цель: фиксировать архитектурные наблюдения,
+возникшие в ходе реализации, чтобы они не потерялись. Пересмотреть перед архивацией изменения или
+во время следующего рефакторинга.
 
-Legend: **OPEN** = needs a decision; **DEFERRED** = accepted for now, revisit later; **RESOLVED** = kept for the record.
-
----
-
-## 1. `NavItem` does not forward `aria-expanded` / `aria-haspopup` — OPEN
-- **Where:** `packages/ui/src/molecules/nav-item/NavItem.tsx`; consumers `apps/web/src/widgets/side-nav/ui/VerticalDock.tsx`, `apps/web/src/widgets/bottom-nav/ui/BottomNavBar.tsx`.
-- **Problem:** the Settings trigger must expose `aria-expanded={isSettingsOpen}` and `aria-haspopup="dialog"` (OpenSpec `navigation-shell` delta, design.md §11.4), but the molecule only accepts `icon/label/active/variant/href/onClick/tooltip/className`.
-- **Workaround in place:** both widgets render the Settings item as a local `<button type="button">` whose classes mirror the `dock` / `bottom` variant of `NavItem`, inside the same `<nav>`.
-- **Risk:** the variant class table is now duplicated in three places (`packages/ui`, `VerticalDock`, `BottomNavBar`) — visual drift when tokens change.
-- **Options:**
-  - **A (current):** keep local buttons; zero `packages/ui` changes.
-  - **B (preferred later):** add optional `ariaExpanded?: boolean` and `ariaHaspopup?: 'dialog' | 'menu' | 'listbox'` (forwarded to the rendered `<a>`/`<button>`) to `NavItem`; update `apps/docs/src/stories/**/NavItem*.stories.tsx` (mandatory story/interaction coverage for every UI component per AGENTS.md) and `packages/ui` Vitest tests; then remove both local buttons.
-- **Decision needed from:** human (Gate 1 style approval because it touches `packages/ui`).
-
-## 2. Navigation item list duplicated across two widgets — DEFERRED
-- **Where:** `DOCK_ITEMS` in `VerticalDock.tsx`, `BOTTOM_ITEMS` in `BottomNavBar.tsx` (both `readonly { href; label; icon; section }[]` with the same three entries: «Главная» `/`, «Проекты» `/#timeline-section`, «Обо мне» `/#about`).
-- **Why duplicated:** FSD forbids importing one `widgets` slice from another.
-- **Proposed fix:** move the list to `apps/web/src/shared/config/navigation.ts` (or `shared/lib/navigation.ts`) and type it with `IconName` + `ActiveSection`; then both widgets import it. Do this together with item 1 (single refactor of the navigation layer).
-
-## 3. No JS anchor click handler (`scrollIntoView` + `history.replaceState`) — DEFERRED
-- **Where:** design.md §11 mentions a click handler on `/#about` / `/#timeline-section` links; grep across `apps/web/src` finds no `scrollIntoView` / `replaceState` usage.
-- **Current behaviour:** anchors rely on native fragment navigation plus `scroll-behavior: smooth` in the base CSS layer (with a `prefers-reduced-motion` fallback that disables smooth scrolling).
-- **Open question:** on the project page (`/projects/[slug]`) the dock's `/#about` and `/#timeline-section` are cross-document fragment links — native behaviour navigates to `/` and scrolls; `history.replaceState` is not needed. Verify at Gate 2 manual QA that this feels acceptable (and that the browser scrolls to the section after hydration of the home page).
-- **Action:** confirm during manual QA (task line 85); if cross-document anchors mis-scroll with SSG export (`trailingSlash: true`), implement a click handler in the `nav` feature.
-
-## 4. `Icon` registry glyph quality — DEFERRED
-- **Where:** `packages/ui/src/atoms/icon/icons.registry.ts`.
-- **Observation:** the Stitch mockup's inline Telegram SVG path was visually incorrect (flagged in `.stitch/extracted/report-home.md`); the registry uses the Lucide glyph instead. `github`/`telegram` are Lucide, the other 16 are Material Symbols Outlined 400.
-- **Action:** eyeball the brand icons in Storybook (`Icons` story) before release.
-
-## 5. `data-testid` absent in Storybook stories and widgets — DEFERRED
-- **Where:** all `apps/docs/src/stories/**/*.stories.tsx`, all widgets.
-- **Current approach:** interaction tests and manual QA rely on roles, `aria-label`s and visible text (`getByRole`, `getByLabelText`).
-- **Action:** revisit only if an e2e (Playwright) suite is introduced and role-based selectors prove brittle.
-
-## 6. `next/image` with `images: { unoptimized: true }` — RESOLVED (constraint to remember)
-- **Where:** `apps/web/next.config.js` (`output: 'export'`, `trailingSlash: true`, `images.unoptimized`).
-- **Consequence:** static export cannot use the Next.js image optimizer; `next/image` is used only for `fill` / `priority` / `sizes` semantics and emits plain `<img>` with the original asset. Any real optimization must be done at build time (e.g. pre-generated variants in `apps/web/public/images/`).
-- **Assets verified present:** `apps/web/public/images/{avatar,ml-architecture,project-dashboard,project-data-architecture,project-monitoring}.jpg`.
-
-## 7. Copyright year hardcoded to 2024 — DEFERRED
-- **Where:** `apps/web/src/widgets/footer/ui/Footer.tsx` (`© 2024 {profile.name}`).
-- **Why:** the OpenSpec delta requirement literally specifies «© 2024 Иван Гаврилов».
-- **Action:** decide whether the year becomes dynamic (`new Date().getFullYear()` at build time — note it prints the build year, not the current year) or stays a literal.
-
-## 8. `useTimelineObserver` relies on implicit DOM contract — DEFERRED
-- **Where:** `apps/web/src/features/timeline-observer` (`rootMargin: '-50% 0px -50% 0px'`, picks `.timeline-item[id]` and their inner `.timeline-dot`); consumer `ExperienceTimeline.tsx` emits `<article id={entry.id} class="timeline-item">` + `TimelineDot`.
-- **Risk:** dropping either the `id` or the `.timeline-dot` class silently disables dot activation (the hook skips such items).
-- **Action:** consider a `data-timeline-item` / `data-timeline-dot` contract (or documenting it in `design.md`) when the timeline feature is touched again.
-
-## 9. Mockup defect: Summary section was mobile-only — RESOLVED
-- **Where:** mockup `.stitch/extracted/report-home.md` §3.1 (desktop) omits `#about`, §3.2 renders it only on mobile; dock links were `href="#"`.
-- **Resolution:** `SummarySection` renders `<section id="about">` on both breakpoints (design.md §12 lists it as a defect the implementation fixes), and all navigation links use real hrefs.
-- **Verified:** no stale `Lumina` references remain in `apps/docs`; `openspec validate adopt-kinetic-portfolio-layout --strict` passes.
-
-## 10. `openspec/specs/**` still contains the old Lumina requirements — OPEN (must be resolved at archive time)
-- **Where:** e.g. `openspec/specs/pages-and-routing/spec.md` (IG logo, «Front-End Developer», 5 anchors About/Experience/Projects/Tech Stack/Contact).
-- **Situation:** the authoritative Kinetic requirements currently live only in the change delta specs under `openspec/changes/adopt-kinetic-portfolio-layout/specs/` (12 files, including `pages-and-routing`, `portfolio-content`, `project-detail-page`, `navigation-shell`).
-- **Action:** run the OpenSpec sync (`openspec-sync-specs` / archive flow) when the change is archived so main specs stop describing the deprecated Lumina design. Do not archive before the remaining `apps/web` widget/route tasks are done.
-
-## 11. Root `pnpm lint` fails on `cspell` (pre-existing baseline) — OPEN
-- **Where:** `turbo run lint` (ESLint, `--max-warnings 0`) passes; the trailing `pnpm run spell` step reports 21 unknown words across 7 files, all Russian tokens (`ФИНТЕХ`, `Микросервисы`, …), including the new `apps/docs/src/stories/Effects.stories.tsx`.
-- **Constraint:** cspell configuration must not be edited (project rule at the time of writing).
-- **Action:** decide whether a Russian/Markdown dictionary or an `ignoreWords` list is allowed for `apps/**` / `packages/**`, otherwise treat task lines 80/81 as conditionally satisfied (ESLint green, cspell baseline red).
+Обозначения: **OPEN** = нужно решение; **DEFERRED** = принято как есть, вернуться позже; **RESOLVED** = оставлено для истории.
 
 ---
 
-## Open decisions summary (for the human)
+## 1. `NavItem` не пробрасывает `aria-expanded` / `aria-haspopup` — OPEN
+- **Где:** `packages/ui/src/molecules/nav-item/NavItem.tsx`; потребители — `apps/web/src/widgets/side-nav/ui/VerticalDock.tsx`, `apps/web/src/widgets/bottom-nav/ui/BottomNavBar.tsx`.
+- **Проблема:** кнопка «Настройки» обязана иметь `aria-expanded={isSettingsOpen}` и `aria-haspopup="dialog"` (дельта OpenSpec `navigation-shell`, design.md §11.4), но молекула принимает только `icon/label/active/variant/href/onClick/tooltip/className`.
+- **Текущий обход:** оба виджета рендерят пункт «Настройки» локальным `<button type="button">`, классы которого копируют `dock`/`bottom`-вариант `NavItem`, внутри того же `<nav>`.
+- **Риск:** таблица классов вариантов теперь продублирована в трёх местах (`packages/ui`, `VerticalDock`, `BottomNavBar`) — возможен визуальный дрейф при изменении токенов.
+- **Варианты:**
+  - **A (сейчас):** оставить локальные `<button>`; ноль изменений в `packages/ui`.
+  - **B (предпочтительно позже):** добавить в `NavItem` опциональные `ariaExpanded?: boolean` и `ariaHaspopup?: 'dialog' | 'menu' | 'listbox'` (пробрасываются на отрендеренный `<a>`/`<button>`); обновить `apps/docs/src/stories/**/NavItem*.stories.tsx` (по AGENTS.md обязательна история и interaction-покрытие для каждого компонента UI) и Vitest-тесты в `packages/ui`; после этого удалить оба локальных `<button>`.
+- **Решение требуется от:** человека (по правилам Gate 1, т.к. затрагивает `packages/ui`).
 
-| # | Item | Needs decision |
-|---|------|----------------|
-| 1 | `NavItem` aria forwarding vs local Settings buttons | **Yes — A or B** |
-| 3 | Anchor click handler vs native smooth scrolling | verify at manual QA |
-| 7 | Dynamic vs literal copyright year | **Yes — pick one** |
-| 10 | Sync Lumina → Kinetic main specs at archive | scheduled (archive time) |
-| 11 | cspell dictionary for Russian words | **Yes — allowed or accept red baseline** |
+## 2. Список пунктов навигации дублируется в двух виджетах — DEFERRED
+- **Где:** `DOCK_ITEMS` в `VerticalDock.tsx`, `BOTTOM_ITEMS` в `BottomNavBar.tsx` (оба `readonly { href; label; icon; section }[]` с одинаковыми тремя пунктами: «Главная» `/`, «Проекты» `/#timeline-section`, «Обо мне» `/#about`).
+- **Почему дублируется:** FSD запрещает импортировать один слайс `widgets` из другого.
+- **Планируемое решение:** вынести список в `apps/web/src/shared/config/navigation.ts` (или `shared/lib/navigation.ts`) и типизировать через `IconName` + `ActiveSection`; оба виджета импортируют его. Делать вместе с пунктом 1 (один рефакторинг навигационного слоя).
+
+## 3. Нет JS-обработчика кликов по якорям (`scrollIntoView` + `history.replaceState`) — DEFERRED
+- **Где:** design.md §11 упоминает обработчик клика на ссылках `/#about` / `/#timeline-section`; grep по `apps/web/src` не находит ни `scrollIntoView`, ни `replaceState`.
+- **Текущее поведение:** якоря работают через нативную фрагментную навигацию и `scroll-behavior: smooth` в базовом CSS-слое (с fallback на `prefers-reduced-motion`, отключающим плавную прокрутку).
+- **Открытый вопрос:** на странице проекта (`/projects/[slug]`) пункты дока `/#about` и `/#timeline-section` — это кросс-документные фрагментные ссылки; нативно браузер переходит на `/` и скроллит; `history.replaceState` не требуется. Проверить на ручном QA на Gate 2, что это приемлемо и что браузер доскролливает до секции после гидрации домашней страницы.
+- **Действие:** подтвердить на ручном QA (строка 85 tasks.md); если кросс-документные якоря прокручивают неверно при SSG-экспорте (`trailingSlash: true`) — реализовать обработчик клика в фиче `nav`.
+
+## 4. Качество глифов в реестре `Icon` — DEFERRED
+- **Где:** `packages/ui/src/atoms/icon/icons.registry.ts`.
+- **Наблюдение:** inline-SVG Telegram из макета Stitch визуально некорректен (отмечено в `.stitch/extracted/report-home.md`); в реестре используется глиф Lucide. `github`/`telegram` — Lucide, остальные 16 — Material Symbols Outlined 400.
+- **Действие:** визуально проверить брендовые иконки в Storybook (story `Icons`) перед релизом.
+
+## 5. В историях Storybook и виджетах нет `data-testid` — DEFERRED
+- **Где:** все `apps/docs/src/stories/**/*.stories.tsx`, все виджеты.
+- **Текущий подход:** interaction-тесты и ручной QA опираются на роли, `aria-label` и видимый текст (`getByRole`, `getByLabelText`).
+- **Действие:** вернуться, только если появится e2e (Playwright) и селекторы по ролям окажутся хрупкими.
+
+## 6. `next/image` при `images: { unoptimized: true }` — RESOLVED (ограничение, помнить)
+- **Где:** `apps/web/next.config.js` (`output: 'export'`, `trailingSlash: true`, `images.unoptimized`).
+- **Следствие:** static export не может использовать оптимизатор изображений Next.js; `next/image` применяется только ради семантики `fill` / `priority` / `sizes` и отдаёт обычный `<img>` с исходным ассетом. Реальная оптимизация возможна лишь на этапе сборки (например, заранее сгенерированные варианты в `apps/web/public/images/`).
+- **Ассеты проверены и присутствуют:** `apps/web/public/images/{avatar,ml-architecture,project-dashboard,project-data-architecture,project-monitoring}.jpg`.
+
+## 7. Год в копирайте захардкожен на 2024 — DEFERRED
+- **Где:** `apps/web/src/widgets/footer/ui/Footer.tsx` (`© 2024 {profile.name}`).
+- **Почему:** дельта OpenSpec буквально требует «© 2024 Иван Гаврилов».
+- **Действие:** решить, станет ли год динамическим (`new Date().getFullYear()` на этапе сборки — учтите, что это год сборки, а не текущий год) или останется литералом.
+
+## 8. `useTimelineObserver` держится на неявном DOM-контракте — DEFERRED
+- **Где:** `apps/web/src/features/timeline-observer` (`rootMargin: '-50% 0px -50% 0px'`, ищет `.timeline-item[id]` и вложенный `.timeline-dot`); потребитель — `ExperienceTimeline.tsx`, который рендерит `<article id={entry.id} class="timeline-item">` + `TimelineDot`.
+- **Риск:** если убрать `id` или класс `.timeline-dot`, активация точки молча перестанет работать (хук такие элементы пропускает).
+- **Действие:** при следующем касании фичи таймлайна рассмотреть контракт на `data-timeline-item` / `data-timeline-dot` (или задокументировать текущий в `design.md`).
+
+## 9. Дефект макета: Summary был только для mobile — RESOLVED
+- **Где:** макет `.stitch/extracted/report-home.md` §3.1 (десктоп) не содержит `#about`, §3.2 рендерит его только на mobile; ссылки дока были `href="#"`.
+- **Решение:** `SummarySection` рендерит `<section id="about">` на обоих брейкпоинтах (design.md §12 относит это к дефектам, которые исправляет реализация), а все ссылки навигации используют настоящие href.
+- **Проверено:** в `apps/docs` не осталось упоминаний `Lumina`; `openspec validate adopt-kinetic-portfolio-layout --strict` проходит.
+
+## 10. В `openspec/specs/**` всё ещё старые требования Lumina — OPEN (закрыть при архивации)
+- **Где:** например `openspec/specs/pages-and-routing/spec.md` (IG-логотип, «Front-End Developer», 5 якорей About/Experience/Projects/Tech Stack/Contact).
+- **Ситуация:** актуальные требования Kinetic сейчас живут только в дельта-спеках изменения `openspec/changes/adopt-kinetic-portfolio-layout/specs/` (12 файлов, включая `pages-and-routing`, `portfolio-content`, `project-detail-page`, `navigation-shell`).
+- **Действие:** выполнить синхронизацию OpenSpec (`openspec-sync-specs` / поток архивации), когда изменение будет архивироваться, чтобы основные спеки перестали описывать устаревший дизайн Lumina. Не архивировать до завершения оставшихся задач `apps/web` (виджеты/роутинг).
+
+## 11. Корневой `pnpm lint` падает на `cspell` (предсуществующий baseline) — OPEN
+- **Где:** `turbo run lint` (ESLint, `--max-warnings 0`) проходит; завершающий шаг `pnpm run spell` сообщает о 21 неизвестном слове в 7 файлах — все русские токены (`ФИНТЕХ`, `Микросервисы`, …), включая новый `apps/docs/src/stories/Effects.stories.tsx`.
+- **Ограничение:** конфиг cspell в текущий момент править нельзя (правило проекта).
+- **Действие:** решить, допустимы ли русский словарь или список `ignoreWords` для `apps/**` / `packages/**`; иначе считать строки задач 80/81 условно выполненными (ESLint зелёный, cspell — красный baseline).
+
+---
+
+## Сводка открытых решений (для человека)
+
+| # | Пункт | Нужно решение |
+|---|-------|---------------|
+| 1 | Проброс aria в `NavItem` vs локальные кнопки «Настройки» | **Да — A или B** |
+| 3 | JS-обработчик якорей vs нативный smooth scroll | проверить на ручном QA |
+| 7 | Динамический vs литеральный год копирайта | **Да — выбрать** |
+| 10 | Синхронизация основных спек Lumina → Kinetic при архивации | планово (в момент архивации) |
+| 11 | Словарь cspell для русских слов | **Да — разрешить или принять красный baseline** |
