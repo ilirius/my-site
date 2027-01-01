@@ -65,11 +65,11 @@
 - [x] **Storybook:** create `apps/docs/src/stories/GlassPanel.stories.tsx` — states: Default, NoPadding, HoverGlow, WithContent
 - [x] **Storybook:** create `apps/docs/src/stories/SpotlightCard.stories.tsx` — states: Default, WithTagList; interaction test: `pointerMove` over the card sets `--mouse-x`/`--mouse-y`
 - [x] **Storybook:** create `apps/docs/src/stories/TimelineDot.stories.tsx` — states: Idle, Active
-- [ ] **Storybook:** rewrite `apps/docs/src/stories/TagItem.stories.tsx` — states: Accent, Neutral, Tones, LongText, InCard; interaction test: tag is not focusable (no `tabIndex`, no interactive role)
-- [ ] **Storybook:** create `apps/docs/src/stories/ThemeSwitcher.stories.tsx` — states: Dark, Light, System; interaction tests: clicking each row calls `onChange` with `dark`/`light`/`system`, `check` icon and `aria-pressed` move
-- [ ] **Storybook:** create `apps/docs/src/stories/NavItem.stories.tsx` — states: Dock, DockActive, Bottom, Header, WithTooltip; interaction tests: click fires `onClick`, `aria-label` present, active item has `aria-current="page"`
-- [ ] **Storybook:** create `apps/docs/src/stories/MetricCard.stories.tsx` — states: Throughput (`400%`), Latency (`12ms`)
-- [ ] **Storybook:** create `apps/docs/src/stories/ProjectCard.stories.tsx` — states: Default, Highlighted, WithMedia, LongTags; interaction tests: link resolves to `/projects/<slug>`, hover does not shift layout
+- [x] **Storybook:** rewrite `apps/docs/src/stories/TagItem.stories.tsx` — states: Accent, Neutral, Tones, LongText, InCard; interaction test: tag is not focusable (no `tabIndex`, no interactive role)
+- [x] **Storybook:** create `apps/docs/src/stories/ThemeSwitcher.stories.tsx` — states: Dark, Light, System; interaction tests: clicking each row calls `onChange` with `dark`/`light`/`system`, `check` icon and `aria-pressed` move
+- [x] **Storybook:** create `apps/docs/src/stories/NavItem.stories.tsx` — states: Dock, DockActive, Bottom, Header, WithTooltip; interaction tests: click fires `onClick`, `aria-label` present, active item has `aria-current="page"`
+- [x] **Storybook:** create `apps/docs/src/stories/MetricCard.stories.tsx` — states: Throughput (`400%`), Latency (`12ms`)
+- [x] **Storybook:** create `apps/docs/src/stories/ProjectCard.stories.tsx` — states: Default, Highlighted, WithMedia, LongTags; interaction tests: link resolves to `/projects/<slug>`, hover does not shift layout
 - [ ] **Storybook:** create `apps/docs/src/stories/Effects.stories.tsx` — states: GlassPanel, GlowBorder, BottomSheetOpen/Closed, TimelineDotActive, ScrollCollapseCard; interaction tests: backdrop click removes `open`, `Escape` removes `open`
 - [ ] **Storybook:** import interaction helpers from `storybook/test` (not `@storybook/test` — the package is not installed, design.md §2 C5)
 
