@@ -55,13 +55,13 @@
 
 ## Scope: `apps/docs`
 
-- [ ] **Storybook:** update `apps/docs/.storybook/preview.css` — `@font-face` for `Inter` (`../../../packages/ui/src/assets/fonts/inter/Inter-Variable.woff2`) and `Geist Mono`, drop the `Geist` face
-- [ ] **Storybook:** update `apps/docs/.storybook/main.ts` — add `staticDirs: [{ from: "../../web/public", to: "/" }]` so stories use the same `/images/...` URLs as production
-- [ ] **Storybook:** update `apps/docs/.storybook/preview.tsx` — backgrounds `#0b1325` (Dark) / `#f6f8ff` (Light), canvas uses `var(--color-background)` / `var(--color-on-background)`
-- [ ] **Storybook:** update `apps/docs/src/stories/Colors.stories.tsx` — all 49 Kinetic tokens grouped (surface / on-* / primary / secondary / tertiary / error / glow) in both themes
-- [ ] **Storybook:** update `apps/docs/src/stories/Fonts.stories.tsx` — import `inter`/`geistMono`, showcase `display-lg`, `display-lg-mobile`, `headline-md`, `title-md`, `body-lg`, `body-sm`, `label-caps` on cyrillic/latin/digits + Geist Mono block + fallback comparison
-- [ ] **Storybook:** update `apps/docs/src/stories/Icons.stories.tsx` — new nav showcase (`home`, `account-tree`, `person`, `settings`, `arrow-back`, `location-on`, `work`, `dark-mode`, `light-mode`, `brightness-auto`, `check`), filled/outlined, sizes
-- [ ] **Storybook:** update `apps/docs/src/stories/Welcome.stories.tsx` — Kinetic Portfolio System inventory, fonts, routes (`/`, `/projects/[slug]`)
+- [x] **Storybook:** update `apps/docs/.storybook/preview.css` — `@font-face` for `Inter` (`../../../packages/ui/src/assets/fonts/inter/Inter-Variable.woff2`) and `Geist Mono`, drop the `Geist` face
+- [x] **Storybook:** update `apps/docs/.storybook/main.ts` — add `staticDirs: [{ from: "../../web/public", to: "/" }]` so stories use the same `/images/...` URLs as production
+- [x] **Storybook:** update `apps/docs/.storybook/preview.tsx` — backgrounds `#0b1325` (Dark) / `#f6f8ff` (Light), canvas uses `var(--color-background)` / `var(--color-on-background)`
+- [x] **Storybook:** update `apps/docs/src/stories/Colors.stories.tsx` — all 49 Kinetic tokens grouped (surface / on-* / primary / secondary / tertiary / error / glow) in both themes
+- [x] **Storybook:** update `apps/docs/src/stories/Fonts.stories.tsx` — import `inter`/`geistMono`, showcase `display-lg`, `display-lg-mobile`, `headline-md`, `title-md`, `body-lg`, `body-sm`, `label-caps` on cyrillic/latin/digits + Geist Mono block + fallback comparison
+- [x] **Storybook:** update `apps/docs/src/stories/Icons.stories.tsx` — new nav showcase (`home`, `account-tree`, `person`, `settings`, `arrow-back`, `location-on`, `work`, `dark-mode`, `light-mode`, `brightness-auto`, `check`), filled/outlined, sizes
+- [x] **Storybook:** update `apps/docs/src/stories/Welcome.stories.tsx` — Kinetic Portfolio System inventory, fonts, routes (`/`, `/projects/[slug]`)
 - [x] **Storybook:** create `apps/docs/src/stories/GlassPanel.stories.tsx` — states: Default, NoPadding, HoverGlow, WithContent
 - [x] **Storybook:** create `apps/docs/src/stories/SpotlightCard.stories.tsx` — states: Default, WithTagList; interaction test: `pointerMove` over the card sets `--mouse-x`/`--mouse-y`
 - [x] **Storybook:** create `apps/docs/src/stories/TimelineDot.stories.tsx` — states: Idle, Active
@@ -70,16 +70,16 @@
 - [x] **Storybook:** create `apps/docs/src/stories/NavItem.stories.tsx` — states: Dock, DockActive, Bottom, Header, WithTooltip; interaction tests: click fires `onClick`, `aria-label` present, active item has `aria-current="page"`
 - [x] **Storybook:** create `apps/docs/src/stories/MetricCard.stories.tsx` — states: Throughput (`400%`), Latency (`12ms`)
 - [x] **Storybook:** create `apps/docs/src/stories/ProjectCard.stories.tsx` — states: Default, Highlighted, WithMedia, LongTags; interaction tests: link resolves to `/projects/<slug>`, hover does not shift layout
-- [ ] **Storybook:** create `apps/docs/src/stories/Effects.stories.tsx` — states: GlassPanel, GlowBorder, BottomSheetOpen/Closed, TimelineDotActive, ScrollCollapseCard; interaction tests: backdrop click removes `open`, `Escape` removes `open`
-- [ ] **Storybook:** import interaction helpers from `storybook/test` (not `@storybook/test` — the package is not installed, design.md §2 C5)
+- [x] **Storybook:** create `apps/docs/src/stories/Effects.stories.tsx` — states: GlassPanel, GlowBorder, BottomSheetOpen/Closed, TimelineDotActive, ScrollCollapseCard; interaction tests: backdrop click removes `open`, `Escape` removes `open`
+- [x] **Storybook:** import interaction helpers from `storybook/test` (not `@storybook/test` — the package is not installed, design.md §2 C5)
 
 ## Verification
 
 - [x] `packages/config-tailwind/tailwind.css` contains all 49 colour tokens, 5 spacing tokens, 5 radius values, 6+1 type tokens, `shadow-glow-cyan`, `shadow-glow-spotlight`, `animate-pulse-subtle`, and every effect class from design.md §5
 - [x] `apps/web/src/styles/globals.css` and `apps/docs/src/styles/globals.css` keep `@import "@repo/config-tailwind/tailwind.css"` and `@source "../../../../packages/ui/src"`
-- [ ] `pnpm check-types` — no type errors in `packages/ui`, `apps/web`, `apps/docs`
+- [x] `pnpm check-types` — no type errors in `packages/ui`, `apps/web`, `apps/docs`
 - [ ] `pnpm run lint` (ESLint `--max-warnings 0` + cspell) — clean
-- [ ] `pnpm -r test` — `packages/ui` Vitest green (fonts quark, icon registry, TagItem, GlassPanel, SpotlightCard, TimelineDot, ThemeSwitcher, NavItem, MetricCard, ProjectCard)
+- [x] `pnpm -r test` — `packages/ui` Vitest green (fonts quark, icon registry, TagItem, GlassPanel, SpotlightCard, TimelineDot, ThemeSwitcher, NavItem, MetricCard, ProjectCard)
 - [ ] `pnpm build` — `apps/web/out/index.html`, `apps/web/out/projects/<slug>/index.html` for every `PROJECT_SLUGS` entry, `apps/web/out/404.html`, and Storybook static build succeed
 - [x] `openspec validate adopt-kinetic-portfolio-layout --strict` — passes
 - [ ] Manual: theme switch dark → light → system persists across reload with no flash; dock/bottom-nav active states; sheet Escape/backdrop/focus-trap/scroll-lock; timeline dot activation; spotlight + cursor glow; no dock overlap at 768–1290px

@@ -5,10 +5,13 @@ import "../src/styles/globals.css";
 import './preview.css'
 
 /**
- * Storybook Preview — базовый (дизайн-токены не выбраны).
+ * Storybook Preview — дизайн-система «Kinetic Portfolio System».
  *
- * Декоратор темы (dark / light / system) оставлен; i18n (RU/EN) удалён.
- * До выбора дизайн-системы используются нейтральные значения.
+ * Токены приходят из `packages/config-tailwind/tailwind.css`
+ * (импортируется через `src/styles/globals.css`): `@theme` — тёмная
+ * (каноническая) палитра, `:root` вне слоёв — светлая, `.dark` —
+ * восстановление тёмных значений. Декоратор темы (dark / light / system)
+ * синхронизирует класс `.dark` на `<html>` и `color-scheme`.
  */
 
 const ThemeDecorator = (
@@ -40,9 +43,10 @@ const ThemeDecorator = (
       window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   /**
-   * Фон/текст канваса — на дизайн-токенах Lumina Static
-   * (semantic tokens `--color-background` / `--color-on-background`),
-   * чтобы фон Storybook всегда совпадал с фоном компонентов.
+   * Фон/текст канваса — на семантических токенах Kinetic Portfolio System
+   * (`--color-background` / `--color-on-background` из
+   * `packages/config-tailwind/tailwind.css`), чтобы фон Storybook всегда
+   * совпадал с фоном компонентов.
    */
   return (
     <div
@@ -75,13 +79,13 @@ const preview: Preview = {
 
     backgrounds: {
       default: "dark",
-      // Статические hex-значения токенов Lumina Static
-      // (--color-background: dark #0b1326 / light #f8fafc);
+      // Статические hex-значения токена `--color-background` Kinetic
+      // Portfolio System: dark #0b1325 / light #f6f8ff;
       // CSS-переменные здесь использовать нельзя — Storybook
       // подставляет значение напрямую в style фрейма.
       values: [
-        { name: "Dark", value: "#0b1326" },
-        { name: "Light", value: "#f8fafc" },
+        { name: "Dark", value: "#0b1325" },
+        { name: "Light", value: "#f6f8ff" },
       ],
     },
 
