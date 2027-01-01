@@ -6,8 +6,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 /**
- * Storybook 10 — Хост: apps/docs
- * Истории: packages/ui/src/** (физически в соседнем пакете)
+ * Storybook 11 — Хост: apps/docs (дизайн-система «Kinetic Portfolio System»).
+ * Истории: packages/ui/src/** (физически в соседнем пакете).
  */
 const config: StorybookConfig = {
   stories: [
@@ -30,6 +30,14 @@ const config: StorybookConfig = {
   features: {
     experimentalRSC: true,
   },
+
+  /**
+   * Статика `apps/web/public` раздаётся с корня (`/`), поэтому сторис
+   * используют те же URL изображений `/images/...`, что и продакшен
+   * (`apps/web/app/**`). Путь `from` разрешается от каталога
+   * `apps/docs/.storybook`.
+   */
+  staticDirs: [{ from: "../../web/public", to: "/" }],
 
   docs: {
     autodocs: "tag",
@@ -74,9 +82,9 @@ const config: StorybookConfig = {
 
     /**
      * Обход бага `vite-plugin-storybook-nextjs`: виртуальный модуль `next/font/local`
-     * превращается в чанк с именем из base64-опций шрифта (у Geist это длинный JSON
-     * с массивом `fallback`), и имя файла превышает лимит ФС (ENAMETOOLONG).
-     * Оставляем в имени чанка только хеш.
+     * превращается в чанк с именем из base64-опций шрифта (у quark'ов Inter и
+     * Geist Mono это длинный JSON с массивом `fallback`), и имя файла превышает
+     * лимит ФС (ENAMETOOLONG). Оставляем в имени файла только хеш.
      */
     config.build = config.build ?? {};
     config.build.rollupOptions = {

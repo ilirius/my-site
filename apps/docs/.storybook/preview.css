@@ -1,19 +1,25 @@
 /**
- * Шрифты дизайн-системы «Lumina Static» для Storybook.
+ * Шрифты дизайн-системы «Kinetic Portfolio System» для Storybook.
  *
  * `@storybook/nextjs-vite` обрабатывает `next/font` частично (без опции
  * `fallback`), поэтому quark `@repo/ui/quarks/fonts` не гарантирует CSS
  * шрифта в сторис: `@font-face` объявляется вручную и указывает на те же
- * файлы, что и quark (`packages/ui/src/assets/fonts/geist/`, SIL OFL 1.1).
+ * файлы, что и quark'ы (`packages/ui/src/assets/fonts/inter/` и
+ * `packages/ui/src/assets/fonts/geist/`, SIL OFL 1.1).
+ *
+ * Роли шрифтов (design.md §3.3):
+ * - sans — Inter 4.1 (`--font-inter`, вариативный 100–900, кириллица + латиница);
+ * - mono — Geist Mono (`--font-geist-mono`, вариативный 100–900).
  *
  * Имена семейств совпадают с fallback-цепочкой токенов
- * `--font-sans` / `--font-mono` из `@repo/config-tailwind/tailwind.css`,
- * поэтому текст подхватывает Geist даже без `next/font`-переменных.
+ * `--font-sans` / `--font-mono` из `@repo/config-tailwind/tailwind.css`
+ * (`"Inter"`, `"Geist Mono"`), поэтому текст подхватывает Inter и Geist Mono
+ * даже без `next/font`-переменных.
  */
 
 @font-face {
-  font-family: "Geist";
-  src: url("../../../packages/ui/src/assets/fonts/geist/Geist-Variable.woff2")
+  font-family: "Inter";
+  src: url("../../../packages/ui/src/assets/fonts/inter/Inter-Variable.woff2")
     format("woff2");
   font-weight: 100 900;
   font-style: normal;
